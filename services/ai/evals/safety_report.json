@@ -1,0 +1,14 @@
+{
+  "messages": 200,
+  "scams": 100,
+  "normal": 100,
+  "scams_caught_pct": 100.0,
+  "normal_wrongly_flagged_pct": 2.0,
+  "decided_by_rules": 122,
+  "sent_to_ai": 78,
+  "ai_model": "gpt-6-luna",
+  "rules_alone": {
+    "scams_caught_pct": 44.0,
+    "normal_wrongly_flagged_pct": 2.0
+  }
+}

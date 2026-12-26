@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+.tools/
+__pycache__/
+.pytest_cache/
+.env
+.env.local
+.expo/
+.DS_Store
+*.log
+supabase/.temp/
+supabase/.branches/
+*.egg-info/
+
+# Large image model. Fetch it with services/ai/get_image_model.sh
+services/ai/models/image/*.onnx
+.ruff_cache/

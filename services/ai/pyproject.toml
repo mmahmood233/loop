@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loop-ai-service"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.168,<1",
+  "httpx>=0.29,<1",
+  "lightgbm>=4.7,<5",
+  "numpy>=2.5,<3",
+  "onnxruntime>=1.32,<2",
+  "openai>=3.76,<4",
+  "pillow>=13,<14",
+  "python-multipart",
+  "uvicorn[standard]>=0.58,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2,<10", "ruff>=0.17,<1"]
+# Training only. On a Mac the service also uses the OpenMP library inside scikit-learn (see run.sh).
+train = ["pyarrow>=27,<28", "scikit-learn", "scipy>=1.18,<2"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120

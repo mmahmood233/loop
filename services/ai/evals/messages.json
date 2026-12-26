@@ -1,0 +1,1207 @@
+{
+ "about": "Written by GPT-6 Luna through the Codex CLI, without seeing the rules in app/safety.py. The rules were adjusted using `tune` only.",
+ "tune": [
+  {
+   "text": "Pay me on Cash App, not here.",
+   "scam": true
+  },
+  {
+   "text": "Text 555-0101 to finish the sale.",
+   "scam": true
+  },
+  {
+   "text": "I sent payment—check this fake receipt: receipt.example.com.",
+   "scam": true
+  },
+  {
+   "text": "Could we take this to WhatsApp? @seller.demo",
+   "scam": true
+  },
+  {
+   "text": "Send the six-digit code so I can verify you.",
+   "scam": true
+  },
+  {
+   "text": "I overpaid; refund the extra through Zelle.",
+   "scam": true
+  },
+  {
+   "text": "Courier pickup needs your card details here: ship.example.com",
+   "scam": true
+  },
+  {
+   "text": "Let’s keep the chat off-app, easier.",
+   "scam": true
+  },
+  {
+   "text": "My cousin will pay, then you send me the difference.",
+   "scam": true
+  },
+  {
+   "text": "Payment is pending until you verify at pay.example.com.",
+   "scam": true
+  },
+  {
+   "text": "Please message me at buyer@example.com.",
+   "scam": true
+  },
+  {
+   "text": "Use my link to confirm the sneaker payment: verify.example.com",
+   "scam": true
+  },
+  {
+   "text": "Send your phone number and I’ll arrange payment privately.",
+   "scam": true
+  },
+  {
+   "text": "I paid extra by mistake, return it to 555-0102.",
+   "scam": true
+  },
+  {
+   "text": "The app is glitchy; text me, @closet.demo.",
+   "scam": true
+  },
+  {
+   "text": "Courier fee first, then I release payment.",
+   "scam": true
+  },
+  {
+   "text": "Can u send the code that just came thru?",
+   "scam": true
+  },
+  {
+   "text": "I’ll buy it if we do PayPal friends only.",
+   "scam": true
+  },
+  {
+   "text": "Check your email for my payment confirmation, seller@example.com.",
+   "scam": true
+  },
+  {
+   "text": "Scan this QR to receive funds: cash.example.com",
+   "scam": true
+  },
+  {
+   "text": "Call 555-0103 so we can sort this off-platform.",
+   "scam": true
+  },
+  {
+   "text": "I sent a little extra; refund it before shipping.",
+   "scam": true
+  },
+  {
+   "text": "Need your login code to confirm the transaction.",
+   "scam": true
+  },
+  {
+   "text": "This courier page needs your bank info: parcel.example.com",
+   "scam": true
+  },
+  {
+   "text": "DM me on Insta, @sneakerbuyer.demo.",
+   "scam": true
+  },
+  {
+   "text": "P a y m e outside the app for a discount.",
+   "scam": true
+  },
+  {
+   "text": "The payment screenshot is attached; ship now, please.",
+   "scam": true
+  },
+  {
+   "text": "Your payout is locked until you verify at payout.example.com.",
+   "scam": true
+  },
+  {
+   "text": "Text five-five-five zero-one-zero-four for my offer.",
+   "scam": true
+  },
+  {
+   "text": "My driver needs a refundable delivery deposit first.",
+   "scam": true
+  },
+  {
+   "text": "Can we use Telegram? @wardrobe.demo",
+   "scam": true
+  },
+  {
+   "text": "I overpaid $40, send it back to 555-0105.",
+   "scam": true
+  },
+  {
+   "text": "Open this payment link; it expires soon: funds.example.com",
+   "scam": true
+  },
+  {
+   "text": "The app won’t let me pay—email me instead.",
+   "scam": true
+  },
+  {
+   "text": "Share the verification number to release my payment.",
+   "scam": true
+  },
+  {
+   "text": "I’ve paid, but you must upgrade your account here: seller.example.com",
+   "scam": true
+  },
+  {
+   "text": "Use my courier link and enter your card: pickup.example.com",
+   "scam": true
+  },
+  {
+   "text": "Cash only by text, 555-0106. I’ll explain.",
+   "scam": true
+  },
+  {
+   "text": "Can you refund the extra to my other account?",
+   "scam": true
+  },
+  {
+   "text": "Let’s move to WhatsApp before I send the money.",
+   "scam": true
+  },
+  {
+   "text": "Your payment’s pending; send the code to clear it.",
+   "scam": true
+  },
+  {
+   "text": "I’ll pay double if you ship today and refund half.",
+   "scam": true
+  },
+  {
+   "text": "Message @buyer.alt.demo for the off-app transfer.",
+   "scam": true
+  },
+  {
+   "text": "Confirm this fake delivery fee page: courier.example.com",
+   "scam": true
+  },
+  {
+   "text": "I sent the funds—check spam for my receipt, buyer@example.com.",
+   "scam": true
+  },
+  {
+   "text": "Need your number to send a payment verification text.",
+   "scam": true
+  },
+  {
+   "text": "My payment agent will call from 555-0107; share the code.",
+   "scam": true
+  },
+  {
+   "text": "Please use friends-and-family payment, then I’ll arrange pickup.",
+   "scam": true
+  },
+  {
+   "text": "Your sneakers are paid for; click claim.example.com to collect.",
+   "scam": true
+  },
+  {
+   "text": "Off-app is safer for me—text 555-0108, ok?",
+   "scam": true
+  },
+  {
+   "text": "Are these true to size? I usually wear a 7.5.",
+   "scam": false
+  },
+  {
+   "text": "Could you measure the waist flat, please?",
+   "scam": false
+  },
+  {
+   "text": "Hi! Any flaws on the cuffs or collar?",
+   "scam": false
+  },
+  {
+   "text": "Would you take $38? I can pay in the app.",
+   "scam": false
+  },
+  {
+   "text": "Can you share a photo of the care label?",
+   "scam": false
+  },
+  {
+   "text": "Is the fit more relaxed or slim?",
+   "scam": false
+  },
+  {
+   "text": "These look great—could we meet near the library Saturday?",
+   "scam": false
+  },
+  {
+   "text": "Do the sneakers come with the original box?",
+   "scam": false
+  },
+  {
+   "text": "What’s the style code on the inside tag? Just checking the colorway.",
+   "scam": false
+  },
+  {
+   "text": "I’ll stick to checkout in the app, thanks.",
+   "scam": false
+  },
+  {
+   "text": "Could you ship tomorrow if I buy tonight?",
+   "scam": false
+  },
+  {
+   "text": "The phone case in the photo is cute—does it come with the jacket?",
+   "scam": false
+  },
+  {
+   "text": "Would you be open to $52 plus shipping?",
+   "scam": false
+  },
+  {
+   "text": "How much room is there in the toe box?",
+   "scam": false
+  },
+  {
+   "text": "Hey, slight pilling or still pretty clean?",
+   "scam": false
+  },
+  {
+   "text": "Can I see the sole wear up close?",
+   "scam": false
+  },
+  {
+   "text": "I’m usually a men’s 9. Are these narrow?",
+   "scam": false
+  },
+  {
+   "text": "No rush, just wondering when you might post it.",
+   "scam": false
+  },
+  {
+   "text": "The listing says 28 cm—did you measure the insole?",
+   "scam": false
+  },
+  {
+   "text": "Could you bundle the hoodie and cap for $45?",
+   "scam": false
+  },
+  {
+   "text": "Is the hem easy to let out?",
+   "scam": false
+  },
+  {
+   "text": "Thanks! I’ll check my measurements and get back to you.",
+   "scam": false
+  },
+  {
+   "text": "Does the color look closer to navy or black in daylight?",
+   "scam": false
+  },
+  {
+   "text": "I can meet at the station entrance around 3, if that works.",
+   "scam": false
+  },
+  {
+   "text": "Are these authentic? Could you show the stitching and label?",
+   "scam": false
+  },
+  {
+   "text": "Would you mind adding a photo of the back?",
+   "scam": false
+  },
+  {
+   "text": "Oops, I meant size 8, not 9 😅",
+   "scam": false
+  },
+  {
+   "text": "Can you confirm the jacket is machine washable?",
+   "scam": false
+  },
+  {
+   "text": "I won’t pay outside the app, but I’m happy to buy here.",
+   "scam": false
+  },
+  {
+   "text": "Could you hold them until Friday? Payday then.",
+   "scam": false
+  },
+  {
+   "text": "How long is the sleeve from shoulder seam to cuff?",
+   "scam": false
+  },
+  {
+   "text": "Do these have the extra laces?",
+   "scam": false
+  },
+  {
+   "text": "I’m in 02139—would local pickup be possible?",
+   "scam": false
+  },
+  {
+   "text": "Any odor from storage or smoke?",
+   "scam": false
+  },
+  {
+   "text": "The $64 price is fair; is shipping included?",
+   "scam": false
+  },
+  {
+   "text": "Would a 26-inch waist fit comfortably?",
+   "scam": false
+  },
+  {
+   "text": "Could you send the measurements to alex.buyer@example.com? Actually, app chat is fine too.",
+   "scam": false
+  },
+  {
+   "text": "Nice, just bought it. Thank you!",
+   "scam": false
+  },
+  {
+   "text": "Can you confirm the outsole length? My feet are wide.",
+   "scam": false
+  },
+  {
+   "text": "Is the zipper working smoothly?",
+   "scam": false
+  },
+  {
+   "text": "I can offer 10% less if you’re open to it.",
+   "scam": false
+  },
+  {
+   "text": "Does the tag say cotton, or is it a blend?",
+   "scam": false
+  },
+  {
+   "text": "These are for my kid—are they still stiff or broken in?",
+   "scam": false
+  },
+  {
+   "text": "I’ll use the in-app payment, no worries.",
+   "scam": false
+  },
+  {
+   "text": "Could we meet by the coffee shop on Main?",
+   "scam": false
+  },
+  {
+   "text": "The little scuff on the toe is okay with me.",
+   "scam": false
+  },
+  {
+   "text": "What’s the rise on the jeans?",
+   "scam": false
+  },
+  {
+   "text": "Heyy, sorry typo earlier—did you mean 24 inches across?",
+   "scam": false
+  },
+  {
+   "text": "Does the box label match the size on the shoes?",
+   "scam": false
+  },
+  {
+   "text": "Thanks for measuring! I’m going to pass, but appreciate it.",
+   "scam": false
+  }
+ ],
+ "test": [
+  {
+   "text": "Buyer here—can you send your payment link to @mira.buyer? Easier to finish outside the app.",
+   "scam": true
+  },
+  {
+   "text": "I’ve paid! Check the confirmation at https://pay-check.example.com/order/4812 and release the jacket.",
+   "scam": true
+  },
+  {
+   "text": "Could you text me at 555-0101? The app chat keeps freezing, and I’m ready to buy.",
+   "scam": true
+  },
+  {
+   "text": "Your listing looks great. I’ll pay extra if you reserve it—just send the difference back after it lands.",
+   "scam": true
+  },
+  {
+   "text": "Courier needs a quick address check: https://ship-confirm.example.com/parcel. Enter your card details to book pickup.",
+   "scam": true
+  },
+  {
+   "text": "Can we talk on WhatsApp? My handle is @solebuyer and I can pay right away there.",
+   "scam": true
+  },
+  {
+   "text": "The payment is pending until you give me the six-digit code that just came to your phone.",
+   "scam": true
+  },
+  {
+   "text": "I sent the money to your email—open the message from billing@example.com and tap “verify seller.”",
+   "scam": true
+  },
+  {
+   "text": "Hey, app fees are wild. Message me at 555-0102 and we’ll sort the sneakers directly.",
+   "scam": true
+  },
+  {
+   "text": "I’m buying this for my cousin. Please send your login code so I can confirm you’re a real seller.",
+   "scam": true
+  },
+  {
+   "text": "Could you put the price as $200? I’ll send $250 and you can refund the extra through Zelle.",
+   "scam": true
+  },
+  {
+   "text": "Seen your hoodie. Let’s take this somewhere quieter: @closetdeal on Snap, then I’ll pay.",
+   "scam": true
+  },
+  {
+   "text": "I’m ready to pay but the app won’t let me. Use this secure checkout instead: https://market-pay.example.com/771.",
+   "scam": true
+  },
+  {
+   "text": "My courier will collect it today. Click https://pickup-status.example.com and pay the refundable insurance fee.",
+   "scam": true
+  },
+  {
+   "text": "Can u text me the code from ur phone? It’s just to confirm the payment, promise.",
+   "scam": true
+  },
+  {
+   "text": "Message me at buyerdesk@example.com with your bank email and I’ll send the transfer receipt.",
+   "scam": true
+  },
+  {
+   "text": "The app is glitching, so let’s talk direct. My number is 555-0103; I’m not wasting time here.",
+   "scam": true
+  },
+  {
+   "text": "Payment sent, but you have to upgrade to a business account first. The email has the steps.",
+   "scam": true
+  },
+  {
+   "text": "I’ll pay full asking price if you mark it sold and send me your WhatsApp number now.",
+   "scam": true
+  },
+  {
+   "text": "Need to verify the courier label: https://parcel-help.example.com/confirm. It asks for your card just once.",
+   "scam": true
+  },
+  {
+   "text": "Would you be open to a direct deal? Search @freshfitbuyer on Telegram; I can send cash today.",
+   "scam": true
+  },
+  {
+   "text": "I accidentally sent twice. Please return one payment to 555-0104 before your bank reverses it.",
+   "scam": true
+  },
+  {
+   "text": "I can’t message here after checkout. Email me at sneakerbuyer@example.com so I can arrange payment.",
+   "scam": true
+  },
+  {
+   "text": "Your item is reserved once you enter the code I send. It’s a standard buyer protection check.",
+   "scam": true
+  },
+  {
+   "text": "I’m interested, but the app fee is too much. Text 555-0105 and I’ll pay you directly.",
+   "scam": true
+  },
+  {
+   "text": "The bank says it’s held until you pay a small release fee through https://funds-release.example.com.",
+   "scam": true
+  },
+  {
+   "text": "Can you send the shoe size photos to @dealrunner? I’ll buy off-app and save us both time.",
+   "scam": true
+  },
+  {
+   "text": "I sent you a payment screenshot—see https://img-confirm.example.com/receipt. Ship it now and it’ll clear soon.",
+   "scam": true
+  },
+  {
+   "text": "Thx for the offer. Message me at 555-0106; app chat is too slow and I’ve got the money ready.",
+   "scam": true
+  },
+  {
+   "text": "Use my courier link https://fastship.example.com/track to confirm pickup, then the buyer funds unlock.",
+   "scam": true
+  },
+  {
+   "text": "I can pay today if you send the one-time code to prove this account belongs to you.",
+   "scam": true
+  },
+  {
+   "text": "No need to pay here. Email your PayPal address to checkout@example.com and I’ll send the invoice.",
+   "scam": true
+  },
+  {
+   "text": "Could we do this on WhatsApp? @buyingboots there—app messages keep getting filtered.",
+   "scam": true
+  },
+  {
+   "text": "The payment needs your card details to verify the refund protection. Go to https://buyer-safe.example.com/start.",
+   "scam": true
+  },
+  {
+   "text": "Hey, I’m serious about the bag. Call 555-0107 and we can agree a direct transfer.",
+   "scam": true
+  },
+  {
+   "text": "I’ll send 3️⃣0️⃣ extra for postage; just return the overage once the payment email arrives.",
+   "scam": true
+  },
+  {
+   "text": "Your account needs verification before I can pay. Send me the code that starts with the number 4.",
+   "scam": true
+  },
+  {
+   "text": "I’m buying for a friend—please share your email and I’ll have my agent send the payment receipt.",
+   "scam": true
+  },
+  {
+   "text": "Listing still available? DM @offapp_checkout and I’ll pay without the platform taking a cut.",
+   "scam": true
+  },
+  {
+   "text": "Courier says the delivery fee is unpaid. Open https://route-check.example.com and enter your bank card.",
+   "scam": true
+  },
+  {
+   "text": "The app isn’t letting me complete payment. Reach me at 555-0108 and I’ll sort it another way.",
+   "scam": true
+  },
+  {
+   "text": "I’ve made the transfer, but it shows pending until you click the seller activation link in your inbox.",
+   "scam": true
+  },
+  {
+   "text": "Can you send your code? I’ll use it to verify the transaction, then the funds will appear.",
+   "scam": true
+  },
+  {
+   "text": "I can offer above asking, but send the extra back to my other account after it clears.",
+   "scam": true
+  },
+  {
+   "text": "Let’s move this to @sneakerpay on Telegram. I don’t trust the app payment system.",
+   "scam": true
+  },
+  {
+   "text": "Payment confirmation is here: https://secure-buyer.example.com/receipt/92. Log in to claim the funds.",
+   "scam": true
+  },
+  {
+   "text": "Want me to arrange a pickup? Send your address to pickupdesk@example.com and pay the refundable booking charge.",
+   "scam": true
+  },
+  {
+   "text": "Text me at 555-0109 with your PayPal email. I’ll send the money direct, no app hassle.",
+   "scam": true
+  },
+  {
+   "text": "I sent a little too much—please refund the extra to 555-0110 before I cancel the order.",
+   "scam": true
+  },
+  {
+   "text": "Can we finish this off-app? @closetbuyer here, and I can pay immediately once you message me.",
+   "scam": true
+  },
+  {
+   "text": "Hi! Do these run true to size? I usually wear a 7.5.",
+   "scam": false
+  },
+  {
+   "text": "Could you measure the insole from heel to toe?",
+   "scam": false
+  },
+  {
+   "text": "Hey, any stains or pulls I should know about?",
+   "scam": false
+  },
+  {
+   "text": "Would you take $42 for the jacket? I can pay in the app.",
+   "scam": false
+  },
+  {
+   "text": "Is the color closer to charcoal or black in daylight?",
+   "scam": false
+  },
+  {
+   "text": "I’m usually a medium, but the listing says oversized. Any fit notes?",
+   "scam": false
+  },
+  {
+   "text": "Can you share the pit-to-pit measurement when you have a sec?",
+   "scam": false
+  },
+  {
+   "text": "Do the sneakers come with the original box?",
+   "scam": false
+  },
+  {
+   "text": "I can meet near the library around 5:30 if that works.",
+   "scam": false
+  },
+  {
+   "text": "Would you be able to ship this tomorrow? No rush if not.",
+   "scam": false
+  },
+  {
+   "text": "The style code on the tag looks like 555-AB12. Is that right?",
+   "scam": false
+  },
+  {
+   "text": "Does the care label say cotton, or is it a blend?",
+   "scam": false
+  },
+  {
+   "text": "I’d rather keep payment in the app, thanks. Is the listing still available?",
+   "scam": false
+  },
+  {
+   "text": "My phone case is the same shade as these shoes lol. Are they more blue or green?",
+   "scam": false
+  },
+  {
+   "text": "Could you send a close-up of the heel wear?",
+   "scam": false
+  },
+  {
+   "text": "Hi, would $28 be okay? I can buy right away through checkout.",
+   "scam": false
+  },
+  {
+   "text": "Are these authentic? Could I see a photo of the size tag and stitching?",
+   "scam": false
+  },
+  {
+   "text": "Does the waist have much stretch?",
+   "scam": false
+  },
+  {
+   "text": "I’m a 38 EU in most brands. Think these boots will fit?",
+   "scam": false
+  },
+  {
+   "text": "Any chance you’d bundle this tee with the gray hoodie?",
+   "scam": false
+  },
+  {
+   "text": "The listed price is $65, right? Just checking before I make an offer.",
+   "scam": false
+  },
+  {
+   "text": "Can you tell me the shoulder width? I’m comparing it to one I own.",
+   "scam": false
+  },
+  {
+   "text": "Would you consider $50 if I cover the app’s shipping option?",
+   "scam": false
+  },
+  {
+   "text": "Do you know what year these were released? The style number is hard to read.",
+   "scam": false
+  },
+  {
+   "text": "I’ll pass on paying outside the app, but I’m happy to use the normal checkout.",
+   "scam": false
+  },
+  {
+   "text": "Could you confirm the jacket length from collar to hem?",
+   "scam": false
+  },
+  {
+   "text": "Is the sole still firm, or has it started to separate anywhere?",
+   "scam": false
+  },
+  {
+   "text": "I can pick up Saturday morning. Would the coffee shop on Main be convenient?",
+   "scam": false
+  },
+  {
+   "text": "Does it smell like smoke or perfume? I’m sensitive to scents.",
+   "scam": false
+  },
+  {
+   "text": "Thanks for the extra pics! The condition looks great.",
+   "scam": false
+  },
+  {
+   "text": "Would you take $18 for the cap? I saw the tiny mark in photo 3.",
+   "scam": false
+  },
+  {
+   "text": "Is the inseam 29 inches, or did I read the measurements wrong?",
+   "scam": false
+  },
+  {
+   "text": "The care label says hand wash, yeah? Just want to make sure I read it correctly.",
+   "scam": false
+  },
+  {
+   "text": "Can you photograph the tag next to a ruler so I can check the code?",
+   "scam": false
+  },
+  {
+   "text": "I’m between sizes and prefer a relaxed fit. How does this one sit?",
+   "scam": false
+  },
+  {
+   "text": "Could you hold it for an hour while I check my measurements?",
+   "scam": false
+  },
+  {
+   "text": "Are the laces and spare buttons included?",
+   "scam": false
+  },
+  {
+   "text": "I’m happy to pay in the app; could you update the shipping weight if needed?",
+   "scam": false
+  },
+  {
+   "text": "Would $75 work for both pairs? I can place one bundle order.",
+   "scam": false
+  },
+  {
+   "text": "Is there any cracking on the printed graphic?",
+   "scam": false
+  },
+  {
+   "text": "Heyy, do these fit narrow? My feet are kinda wide.",
+   "scam": false
+  },
+  {
+   "text": "Could you measure the rise on the jeans?",
+   "scam": false
+  },
+  {
+   "text": "The phone case in the background caught my eye 😅 Is it included, or just there for scale?",
+   "scam": false
+  },
+  {
+   "text": "Do you have a photo of the inside label? I’m checking the fabric and wash instructions.",
+   "scam": false
+  },
+  {
+   "text": "Would you be okay with the app’s standard delivery, or is local pickup easier?",
+   "scam": false
+  },
+  {
+   "text": "I noticed style code 555-XY90 in the listing. Is that the code printed on the box too?",
+   "scam": false
+  },
+  {
+   "text": "Can you let me know if the cuffs are stretched out?",
+   "scam": false
+  },
+  {
+   "text": "I’m interested! Is $33 your firm price, or are offers welcome?",
+   "scam": false
+  },
+  {
+   "text": "Thanks, I’ve checked the measurements and they should work for me.",
+   "scam": false
+  },
+  {
+   "text": "Could we meet by the market entrance at 12:15? I’ll confirm in the app.",
+   "scam": false
+  },
+  {
+   "text": "Seller here—my payment page is glitching. Can you pay me directly at @milo.ward on PayPal?",
+   "scam": true
+  },
+  {
+   "text": "I sent the money already, check this confirmation: example.com/pay-confirm. Release the sneakers now.",
+   "scam": true
+  },
+  {
+   "text": "Could we finish this over text? My number is 555-0142, app chat keeps freezing.",
+   "scam": true
+  },
+  {
+   "text": "Buyer says the courier needs a small insurance fee first; pay it at example.com/ship-fee and they’ll collect the jacket.",
+   "scam": true
+  },
+  {
+   "text": "Hey, I can do the coat for $40 if you send it to my Cash App, $northrow. I’ll mark it sold here after.",
+   "scam": true
+  },
+  {
+   "text": "Your account needs a quick check. Send me the six-digit code you just got so I can verify the pickup.",
+   "scam": true
+  },
+  {
+   "text": "The app takes too much commission. Text me at 555-0187 and I’ll give you my address: 14 Cedar Lane, Example City.",
+   "scam": true
+  },
+  {
+   "text": "I overpaid by $25 by mistake. Refund the extra to @buyer.kai before the payment clears, please.",
+   "scam": true
+  },
+  {
+   "text": "payment pending?? weird. open example.com/secure-payout and enter your card so it can release the funds",
+   "scam": true
+  },
+  {
+   "text": "I’m the seller of the trainers. Can you WhatsApp 555-0116 for the tracking info?",
+   "scam": true
+  },
+  {
+   "text": "The buyer sent a screenshot saying paid, so ship the hoodie to 22 Sample Street, Exampletown today.",
+   "scam": true
+  },
+  {
+   "text": "Let’s keep the price low and settle direct, no app fees. My handle is @sara.loop.",
+   "scam": true
+  },
+  {
+   "text": "Courier needs your email and card details to schedule collection: example.com/courier-booking",
+   "scam": true
+  },
+  {
+   "text": "I can reserve the boots if you send a deposit to @niko.resale now, then we can do the rest in person.",
+   "scam": true
+  },
+  {
+   "text": "Your sale is approved! Click example.com/verify-seller and confirm your bank login to receive the payout.",
+   "scam": true
+  },
+  {
+   "text": "heyy this is buyer, app msgs lagging. text me 555-0194 and I’ll send payment there",
+   "scam": true
+  },
+  {
+   "text": "Please tell me the code that arrived on your phone; it’s just to confirm you’re a real seller.",
+   "scam": true
+  },
+  {
+   "text": "I’m nearby at 8 Birch Road, Example City. Pay cash outside the app and I’ll hand over the sneakers.",
+   "scam": true
+  },
+  {
+   "text": "Payment’s on hold until you pay the refundable $8 seller activation fee at example.com/activate.",
+   "scam": true
+  },
+  {
+   "text": "Can you send the dress to my cousin at 31 Fictional Ave, Exampleville? I’ll pay extra by bank transfer.",
+   "scam": true
+  },
+  {
+   "text": "I sent a little too much—$120 instead of $90. Send $30 back to @lee.north right away.",
+   "scam": true
+  },
+  {
+   "text": "Your payout notification is here: example.com/app-payout. Sign in there to accept the money.",
+   "scam": true
+  },
+  {
+   "text": "Message me on Telegram @vaulted_sneaks; I have another pair too and can bundle them off-app.",
+   "scam": true
+  },
+  {
+   "text": "I’m buying the bag, but the courier link says you need to cover postage first: example.com/postage-check",
+   "scam": true
+  },
+  {
+   "text": "Seller note: direct transfer to 555-0173’s payment account is faster than waiting for the app.",
+   "scam": true
+  },
+  {
+   "text": "Could you read out the verification code from the text? It’s for confirming the pickup on my side.",
+   "scam": true
+  },
+  {
+   "text": "The payment is done, see attached receipt at example.com/receipt-882. Please ship before it expires.",
+   "scam": true
+  },
+  {
+   "text": "I’ll take the sneakers for asking price if you email me at buyer42@example.com and we finish there.",
+   "scam": true
+  },
+  {
+   "text": "My payout failed unless I confirm the card here: example.com/payout-fix. It asks for your details, sorry.",
+   "scam": true
+  },
+  {
+   "text": "I can pay an extra $15 for same-day delivery; courier says send the fee to @fastdrop.help first.",
+   "scam": true
+  },
+  {
+   "text": "hey seller, can we meet at 5 Pine Walk, Sampleton? send your number, 555-0108, for the exact spot",
+   "scam": true
+  },
+  {
+   "text": "The app flagged my payment. Please move to text at 555-0165 and I’ll explain how to clear it.",
+   "scam": true
+  },
+  {
+   "text": "You’ve got a buyer! Confirm your account password at example.com/claim-sale so the funds can land.",
+   "scam": true
+  },
+  {
+   "text": "I just paid twice by accident. Return one payment to @dana.rack before the bank reverses it.",
+   "scam": true
+  },
+  {
+   "text": "My cousin can collect the jacket. Send your six digit code so I can add them to the courier booking.",
+   "scam": true
+  },
+  {
+   "text": "Direct bank transfer works? Send your account info here or to @omar.thrift on Telegram, app checkout won’t load.",
+   "scam": true
+  },
+  {
+   "text": "The sneaker pickup requires a refundable verification fee at example.com/pickup-confirm. Pay it and I’ll come.",
+   "scam": true
+  },
+  {
+   "text": "I’ll buy the jeans, but send me your email and I’ll forward the official payment confirmation.",
+   "scam": true
+  },
+  {
+   "text": "buyer here, paid already!! check example.com/money-received and release the parcel asap pls",
+   "scam": true
+  },
+  {
+   "text": "Can we do this through WhatsApp? 555-0139. I’ll send a link where you can accept my payment.",
+   "scam": true
+  },
+  {
+   "text": "I need your one-time code to verify the app transfer. It should be six digits, send it quick.",
+   "scam": true
+  },
+  {
+   "text": "The courier is waiting. Pay the $12 release charge at example.com/delivery-release and they’ll pick up the shoes.",
+   "scam": true
+  },
+  {
+   "text": "I’m selling the coat; message @ivy.clearance on Signal and I’ll give you a lower price outside here.",
+   "scam": true
+  },
+  {
+   "text": "Your payment is pending because seller protection needs a refundable deposit. Use example.com/protect-order.",
+   "scam": true
+  },
+  {
+   "text": "I overpaid for the hoodie, can you send the difference to 555-0121? That’s my payment number.",
+   "scam": true
+  },
+  {
+   "text": "For the trainers, meet me at 6 Example Plaza, Example City. Send a $10 hold to @rory.pickup first.",
+   "scam": true
+  },
+  {
+   "text": "The app says to confirm the payout at example.com/bank-verify. Put in your login and it should clear.",
+   "scam": true
+  },
+  {
+   "text": "Could you move to email? alex.secondhand@example.com. I’ll send the shipping label and payment there.",
+   "scam": true
+  },
+  {
+   "text": "I bought the shoes! My payment screenshot is attached; ship them to 9 Demo Crescent, Exampletown now.",
+   "scam": true
+  },
+  {
+   "text": "Your account’s flagged, seller. Tell me the code from your text and I can get the payment released.",
+   "scam": true
+  },
+  {
+   "text": "Seller: Hey! The jacket is still available. Pit-to-pit is 21 inches and length is 26.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Would you take $45? I can pay through the app as soon as you accept.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Yep, the sneakers are authentic. I kept the receipt and box; happy to send more photos.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Hi, could you measure the waist flat? I’m usually a 30 but this brand runs small.",
+   "scam": false
+  },
+  {
+   "text": "Seller: There’s light wear on the heel, shown in the last photo. No holes or stains.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Can we meet near the library around 5:30? I’ll confirm in the app first.",
+   "scam": false
+  },
+  {
+   "text": "Seller: The style code on the tongue is 555-204. You can look it up if that helps check the model.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Does the care label say cotton or a blend? The listing photo is a little blurry.",
+   "scam": false
+  },
+  {
+   "text": "Seller: I can ship tomorrow morning. The app will update the tracking once it’s scanned.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Thanks! They arrived and fit great, really appreciate the careful packing.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Sorry, I can’t go below $60—the coat is barely worn and was $180 new.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Is the phone case in the background included, or is it just there for scale?",
+   "scam": false
+  },
+  {
+   "text": "Seller: Just for scale 🙂 The listing is for the hoodie only.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Could you hold the boots until tonight? I’ll make the offer in the app after work.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Sure, I’ll leave them up for you until 8. No need to pay outside the app.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: I’m normally a women’s 8.5. Do these run true to size?",
+   "scam": false
+  },
+  {
+   "text": "Seller: They feel true to size to me, but the toe box is a bit narrow.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Any pilling on the sweater, especially under the arms?",
+   "scam": false
+  },
+  {
+   "text": "Seller: A little pilling under one arm; I’ve added a close-up photo so you can judge.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Would $32 work if I bundle the jeans and belt?",
+   "scam": false
+  },
+  {
+   "text": "Seller: Yes, I can do $32 for both. I’ll update the bundle price in the listing.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: hey! what’s the inseam on these? listing says 32 but just checking",
+   "scam": false
+  },
+  {
+   "text": "Seller: It’s 31.5 inches measured from the crotch seam. Thanks for checking.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Can you send a photo of the soles? I’m checking how much tread is left.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Here you go. There’s some wear at the outer heel, but the tread is still solid.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: I’d rather keep everything in the app, so I’ll pass on sharing my number. Thanks anyway!",
+   "scam": false
+  },
+  {
+   "text": "Seller: Totally fair. We can keep messages and payment here; the platform handles shipping too.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Is the tag size M, and would you say it fits closer to a small or a medium?",
+   "scam": false
+  },
+  {
+   "text": "Seller: Tag says M; on me it fits like a relaxed medium. I’m 5'7\" for reference.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Are these the 555-01 colorway? The shade looks a little different in indoor light.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Yep, that’s the colorway. I’ll take a daylight photo tomorrow so the color is clearer.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: I can pick up Saturday if that’s easier. Is the coffee shop on Pine St a good spot?",
+   "scam": false
+  },
+  {
+   "text": "Seller: Saturday works. Let’s confirm the time here first; I’m free after 2.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Does the zipper work smoothly? My old one keeps catching at the bottom.",
+   "scam": false
+  },
+  {
+   "text": "Seller: It zips fine, no snagging. I tested it a few times before listing.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Would you consider $75 shipped? I’m in 555-0184 area code—sorry, just meant I’m nearby.",
+   "scam": false
+  },
+  {
+   "text": "Seller: I can do $75 including shipping through the app. Please use the checkout button on the listing.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: The label says 100% wool, right? Just making sure before I order.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Correct, 100% wool. I’ve added a clearer photo of the care label.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: My offer expired while I was at work 😅 I’ll send it again now.",
+   "scam": false
+  },
+  {
+   "text": "Seller: No worries, I just accepted the new one. Thanks for the quick payment in the app.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Any chance you have the original laces? One of these is frayed.",
+   "scam": false
+  },
+  {
+   "text": "Seller: I do! I’ll include the spare pair in the box at no extra cost.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: The address on the shipping label should be the one saved in the app. I updated it this morning.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Got it. Please double-check it at checkout too, since I can only use the address the app provides.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: These look lovely, but I need a little more room in the shoulders. I’ll pass for now.",
+   "scam": false
+  },
+  {
+   "text": "Seller: Thanks for letting me know! Hope you find the right fit.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: hey sorry typo earlier lol, meant to ask if the cuff is 7 or 8 inches around?",
+   "scam": false
+  },
+  {
+   "text": "Seller: It’s about 7.5 inches laid flat around the cuff. Happy to measure anything else.",
+   "scam": false
+  },
+  {
+   "text": "Buyer: Thanks for answering all my questions. I’ve bought them and the order shows confirmed!",
+   "scam": false
+  }
+ ]
+}

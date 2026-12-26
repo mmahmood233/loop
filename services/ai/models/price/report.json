@@ -1,0 +1,82 @@
+{
+  "version": "2026-12-25",
+  "range_shift": 0.05026817236608176,
+  "data": "MerRec (Mercari, 2023, CC BY-NC 4.0, non-commercial)",
+  "months": "train May-Aug, tune Sep, test Oct",
+  "train_items": 551457,
+  "train_sold": 7878,
+  "tune_items": 120741,
+  "test_items": 124799,
+  "train_sneakers": 62351,
+  "sold_weight": 5.0,
+  "test": {
+    "sold": {
+      "items": 1644,
+      "median_error_pct": 32.3,
+      "inside_range_pct": 81.1,
+      "typical_high_over_low": 3.99,
+      "baseline_error_pct": 37.5,
+      "lower_error_than_baseline_pct": 13.9,
+      "improvement_95pct_interval": [
+        7.9,
+        19.9
+      ]
+    },
+    "sold_clothes": {
+      "items": 1415,
+      "median_error_pct": 32.3,
+      "inside_range_pct": 80.4,
+      "typical_high_over_low": 3.98,
+      "baseline_error_pct": 38.1,
+      "lower_error_than_baseline_pct": 15.2
+    },
+    "sold_sneakers": {
+      "items": 229,
+      "median_error_pct": 32.8,
+      "inside_range_pct": 85.2,
+      "typical_high_over_low": 4.02,
+      "baseline_error_pct": 32.3,
+      "lower_error_than_baseline_pct": -1.5,
+      "improvement_95pct_interval": [
+        -15.6,
+        16.7
+      ]
+    },
+    "sold_with_brand": {
+      "items": 1458,
+      "median_error_pct": 31.3,
+      "inside_range_pct": 81.9,
+      "typical_high_over_low": 3.86,
+      "baseline_error_pct": 35.3,
+      "lower_error_than_baseline_pct": 11.3
+    },
+    "sold_without_brand": {
+      "items": 186,
+      "median_error_pct": 45.1,
+      "inside_range_pct": 74.7,
+      "typical_high_over_low": 5.26,
+      "baseline_error_pct": 60.0,
+      "lower_error_than_baseline_pct": 24.8
+    },
+    "all_listings": {
+      "items": 124799,
+      "median_error_pct": 30.4,
+      "inside_range_pct": 82.5,
+      "typical_high_over_low": 3.91,
+      "baseline_error_pct": 36.4,
+      "lower_error_than_baseline_pct": 16.5,
+      "improvement_95pct_interval": [
+        15.7,
+        17.0
+      ]
+    },
+    "listed_sneakers": {
+      "items": 11179,
+      "median_error_pct": 31.2,
+      "inside_range_pct": 82.4,
+      "typical_high_over_low": 4.04,
+      "baseline_error_pct": 38.8,
+      "lower_error_than_baseline_pct": 19.6
+    }
+  }
+}
