@@ -2,8 +2,8 @@ import { useHeaderHeight } from 'expo-router/react-navigation';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, FlatList, KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ComposerBar } from '@/components/composer-bar';
 import { Button, Chip, Loading, Notice, Row, T } from '@/components/ui';
 import { suggestReplies } from '@/lib/ai';
 import { track } from '@/lib/analytics';
@@ -100,7 +100,7 @@ export default function Chat() {
       </View>
       <FlatList inverted data={messages} keyExtractor={(m) => m.id} renderItem={renderMessage} contentContainerStyle={styles.list} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" />
       {!messages.length ? <T tone="muted" style={styles.hint}>Say hello, or ask about fit and condition.</T> : null}
-      <SafeAreaView edges={['bottom']} style={[styles.composer, { borderColor: theme.line }]}>
+      <ComposerBar>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.tools}>
           {buyer && open ? <Chip title={offering ? 'Write a message' : 'Make an offer'} selected={offering} onPress={() => { setOffering(!offering); setText(''); }} /> : null}
           {messages.length && !offering && !busy ? <Chip title="Suggest replies" onPress={suggest} /> : null}
@@ -110,7 +110,7 @@ export default function Chat() {
           <TextInput accessibilityLabel={offering ? 'Offer amount in dollars' : 'Message'} value={text} onChangeText={setText} multiline={!offering} maxLength={offering ? 8 : 2000} keyboardType={offering ? 'decimal-pad' : 'default'} placeholder={offering ? 'Amount in dollars' : 'Message'} placeholderTextColor={theme.muted} style={[styles.input, { color: theme.text, backgroundColor: theme.surface }]} />
           <Button title={offering ? 'Offer' : 'Send'} onPress={send} disabled={!text.trim()} busy={busy} />
         </Row>
-      </SafeAreaView>
+      </ComposerBar>
     </KeyboardAvoidingView>
   );
 }
@@ -127,7 +127,6 @@ const styles = StyleSheet.create({
   mine: { alignSelf: 'flex-end', borderBottomRightRadius: 5 },
   theirs: { alignSelf: 'flex-start', borderBottomLeftRadius: 5 },
   offer: { marginTop: 6 },
-  composer: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10, paddingBottom: 8, gap: 10 },
   tools: { gap: 8, paddingHorizontal: GUTTER },
   inputRow: { paddingHorizontal: GUTTER, alignItems: 'flex-end' },
   input: { flex: 1, minHeight: 50, maxHeight: 130, borderRadius: RADIUS, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },

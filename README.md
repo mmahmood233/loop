@@ -62,7 +62,10 @@ You need Node 22, Docker, the Supabase CLI, Python 3.12 and Xcode or Android Stu
 5. Demo items, from the project folder: `services/ai/.venv/bin/python supabase/seed_demo.py` (add `--reset` to replace them). It also creates three test users: `maya@example.test`, `sam@example.test`, and `rae@example.test`, who can review items. Their password is in that file and only works on your own database
 6. App, from `app`: `npm install`, then `npx expo start`
 
-The default addresses work in the iPhone simulator. An Android emulator needs `10.0.2.2` in place of `127.0.0.1`.
+The default addresses work in the iPhone simulator. For an Android emulator, first run this so it can reach your computer:
+```bash
+for p in 8081 56421 8010; do adb reverse tcp:$p tcp:$p; done
+```
 
 ## Choosing the AI
 Set `AI_PROVIDER` in `services/ai/.env`:
@@ -81,7 +84,9 @@ Without Firebase files the app still runs, and prints events to the developer co
 3. Put `GoogleService-Info.plist` and `google-services.json` in `app/`. Git ignores both.
 4. Make a development build, because Expo Go can't include Firebase: `npx expo run:ios` or `npx expo run:android`. Xcode may fail if the project's folder path contains spaces.
 
-Collection is off until the user agrees, and can be changed in Profile. Every event is listed in `app/src/lib/analytics.ts`. None contain names, IDs, messages, search text or prices.
+Use Xcode 26.2 or newer: the current Firebase and Expo 58 don't compile with 26.0.
+
+Collection is off until the user agrees, and can be changed in Settings. Every event is listed in `app/src/lib/analytics.ts`. None contain names, IDs, messages, search text or prices.
 
 ## Push notifications
 Alerts always show inside the app. To also send them to phones:
@@ -145,10 +150,11 @@ GPT also wrote the test messages, so expect lower results on real scams. Suspici
 ## Known limits
 - Unclear messages are checked by GPT, so their warning can appear about six seconds after the message.
 - The first photo decides which items count as similar. With few items for sale, some matches are loose.
-- Tested in the iPhone simulator with Expo Go, and in a browser as the second user. Not yet tested on Android or a real phone.
+- Tested in the iPhone simulator and an Android emulator with Expo Go, and in a browser as the second user. Taking a photo with the camera was tested on the Android emulator only. Not yet tested on a real phone.
 - The browser version is only a development preview. Its tab bar covers part of the page, and confirmation pop-ups don't appear.
 - On iOS 26.0, labels of tabs you haven't opened yet can look squashed until you tap them.
 - Push notifications were tested up to Expo's service with a local stand-in, and opening one was tested in the simulator. None has been delivered to a real phone.
+- Firebase was tested in a native iPhone build with placeholder files: Analytics starts, and collects only after the user agrees. That test ran on Xcode 26.0, with Firebase 12.6.0 and one line of Expo changed. No event has reached a real Firebase project.
 - The `openai` provider was tested against a local stand-in that checks the request format. The real, paid API has not been called.
 - Blocking someone can't be undone in the app yet.
 - An unfinished listing keeps its text when the app closes, but not its photos.

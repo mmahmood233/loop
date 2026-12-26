@@ -1,8 +1,8 @@
 import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ComposerBar } from '@/components/composer-bar';
 import { ListingCard } from '@/components/listing-grid';
 import { canSave, SaveSearch } from '@/components/save-search';
 import { Button, Chip, Loading, Row, T } from '@/components/ui';
@@ -60,12 +60,12 @@ export default function Assistant() {
         {busy ? <Loading /> : null}
         {error ? <T tone="danger" accessibilityLiveRegion="polite">{error}</T> : null}
       </ScrollView>
-      <SafeAreaView edges={['bottom']} style={[styles.composer, { borderColor: theme.line }]}>
+      <ComposerBar>
         <Row style={styles.row}>
           <TextInput accessibilityLabel="Ask the assistant" value={text} onChangeText={setText} placeholder="Describe an item" placeholderTextColor={theme.muted} multiline maxLength={2000} style={[styles.input, { color: theme.text, backgroundColor: theme.surface }]} />
           <Button title="Ask" onPress={() => ask(text)} busy={busy} disabled={!text.trim()} />
         </Row>
-      </SafeAreaView>
+      </ComposerBar>
     </KeyboardAvoidingView>
   );
 }
@@ -78,7 +78,6 @@ const styles = StyleSheet.create({
   turn: { gap: 12 },
   user: { alignSelf: 'flex-end', maxWidth: '85%', borderRadius: 18, borderBottomRightRadius: 5, paddingHorizontal: 14, paddingVertical: 10 },
   items: { gap: 12 },
-  composer: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10, paddingBottom: 8 },
   row: { paddingHorizontal: GUTTER, alignItems: 'flex-end' },
   input: { flex: 1, minHeight: 50, maxHeight: 130, borderRadius: RADIUS, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },
 });

@@ -28,7 +28,7 @@ export default function Sell() {
   const [form, setForm] = useState(EMPTY);
   const [confidence, setConfidence] = useState<ListingDraft['confidence'] | null>(null);
   const [errors, setErrors] = useState<Errors>({});
-  const [busy, setBusy] = useState<'photos' | 'ai' | 'publish' | null>(null);
+  const [busy, setBusy] = useState<'camera' | 'photos' | 'ai' | 'publish' | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   // Keep the written details if the app closes. Photos are temporary files, so they are not kept.
   const draftKey = `sell-draft:${userId}`;
@@ -47,7 +47,7 @@ export default function Sell() {
 
   async function addPhotos(camera: boolean) {
     setProblem(null);
-    setBusy('photos');
+    setBusy(camera ? 'camera' : 'photos');
     try {
       const ready = await pickPhotos(camera, { limit: 4 - photos.length });
       if (ready.length) {
@@ -126,7 +126,7 @@ export default function Sell() {
           ) : <T tone="muted">Start with a clear photo of the whole item. Add up to four, including any labels or marks.</T>}
           {photos.length < 4 ? (
             <Row>
-              <Button title="Take photo" kind={photos.length ? 'secondary' : 'primary'} onPress={() => addPhotos(true)} disabled={!!busy} style={styles.fill} />
+              <Button title="Take photo" kind={photos.length ? 'secondary' : 'primary'} onPress={() => addPhotos(true)} busy={busy === 'camera'} disabled={!!busy} style={styles.fill} />
               <Button title="Choose photos" kind="secondary" onPress={() => addPhotos(false)} busy={busy === 'photos'} disabled={!!busy} style={styles.fill} />
             </Row>
           ) : null}
