@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
@@ -53,6 +54,7 @@ export default function Settings() {
         <Switch accessibilityLabel="Share anonymous usage data" value={consent === 'yes'} onValueChange={(on) => void setConsent(on)} />
       </Row>
       <Button kind="secondary" title="Clear viewed items" onPress={forget} disabled={busy} style={styles.gap} />
+      <Button kind="secondary" title="Blocked people" onPress={() => router.push('/blocked')} disabled={busy} />
       <Button kind="secondary" title="Sign out" onPress={signOut} disabled={busy} />
       <Button kind="danger" title="Delete account" onPress={confirmDelete} disabled={busy} />
     </ScrollView>

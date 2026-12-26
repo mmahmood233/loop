@@ -2,7 +2,7 @@
 
 A mobile marketplace for second-hand clothes and sneakers, with AI that turns a photo into a listing.
 
-**[Watch the demo (81 seconds)](docs/demo/loop-demo.mp4)**: one photo becomes a live listing, a buyer gets an alert and makes an offer, and the seller answers with a suggested reply. It was filmed before the welcome screens, photo search and profile pictures were added.
+**[Watch the demo (98 seconds)](docs/demo/loop-demo.mp4)**: a new user picks their style, one photo becomes a live listing, a buyer gets an alert and makes an offer, and the seller answers with a suggested reply. It also shows photo search and the personal feed.
 
 **Status:** all four stages of the [design](docs/superpowers/specs/2026-12-25-resale-marketplace-design.md) are built. [Known limits](#known-limits) lists what still needs your own accounts or a real phone.
 
@@ -11,7 +11,7 @@ A mobile marketplace for second-hand clothes and sneakers, with AI that turns a 
 - Welcome screens that ask for styles, sizes and brands, so the first feed fits the person
 - Search by photo
 - Chat between buyers and sellers, with offers that reserve the item when accepted
-- Reporting, blocking and account deletion, with a review screen for held and reported items
+- Reporting, blocking and unblocking, and account deletion, with a review screen for held and reported items
 - AI: photo to listing, a shopping assistant that also answers price questions, suggested replies
 - Our own models: price range, and a personal "For you" feed that follows what you open and save
 - Similar items, matched by photo and category
@@ -152,11 +152,10 @@ GPT also wrote the test messages, so expect lower results on real scams. Suspici
 - The first photo decides which items count as similar. With few items for sale, some matches are loose.
 - Tested in the iPhone simulator and an Android emulator with Expo Go, and in a browser as the second user. Taking a photo with the camera was tested on the Android emulator only. Not yet tested on a real phone.
 - The browser version is only a development preview. Its tab bar covers part of the page, and confirmation pop-ups don't appear.
-- On iOS 26.0, labels of tabs you haven't opened yet can look squashed until you tap them.
+- On iOS 26.0, labels of tabs you haven't opened yet can look squashed until you tap them. It also happens with an unstyled tab bar, so it comes from the tab library or iOS.
 - Push notifications were tested up to Expo's service with a local stand-in, and opening one was tested in the simulator. None has been delivered to a real phone.
 - Firebase was tested in a native iPhone build with placeholder files: Analytics starts, and collects only after the user agrees. That test ran on Xcode 26.0, with Firebase 12.6.0 and one line of Expo changed. No event has reached a real Firebase project.
 - The `openai` provider was tested against a local stand-in that checks the request format. The real, paid API has not been called.
-- Blocking someone can't be undone in the app yet.
 - An unfinished listing keeps its text when the app closes, but not its photos.
 
 ## Credits

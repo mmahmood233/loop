@@ -216,8 +216,16 @@ export async function blockUser(userId: string) {
   const { error } = await supabase.from('blocks').insert({ blocked_id: userId });
   if (error && error.code !== '23505') throw error;
 }
+export async function unblockUser(userId: string) {
+  unwrap(await supabase.from('blocks').delete().eq('blocked_id', userId));
+}
 
 export type Profile = { display_name: string; avatar_path: string | null };
+/** People you blocked, newest first. Blocks made by others are never visible. */
+export async function blockedPeople() {
+  const rows = unwrap(await supabase.from('blocks').select('person:profiles!blocks_blocked_id_fkey(id,display_name,avatar_path)').order('created_at', { ascending: false }));
+  return (rows as unknown as { person: Profile & { id: string } }[]).map((r) => r.person);
+}
 export const getProfile = async (id: string) =>
   unwrap(await supabase.from('profiles').select('display_name,avatar_path').eq('id', id).single()) as Profile;
 

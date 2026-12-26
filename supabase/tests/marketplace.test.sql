@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(30);
 delete from public.listings; -- rolled back at the end, so local demo items survive
 
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -66,6 +66,12 @@ insert into public.blocks(blocked_id) values('00000000-0000-0000-0000-0000000000
 select pg_temp.act('b');
 select throws_ok($$insert into public.messages(conversation_id,body) values(current_setting('t.b')::uuid,'hello?')$$, '42501', null, 'blocked users cannot message');
 select is((select count(*)::int from public.listings), 0, 'blocking hides listings');
+delete from public.blocks;
+select is((select count(*)::int from public.listings), 0, 'a blocked person cannot lift the block');
+select pg_temp.act('a');
+delete from public.blocks where blocked_id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.act('b');
+select is((select count(*)::int from public.listings), 1, 'unblocking shows listings again');
 
 select pg_temp.act('c');
 select delete_account();

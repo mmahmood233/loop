@@ -31,6 +31,7 @@ function Navigator() {
         <Stack.Screen name="alerts" options={{ title: 'Alerts' }} />
         <Stack.Screen name="edit-profile" options={{ title: 'Edit profile' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="blocked" options={{ title: 'Blocked people' }} />
         <Stack.Screen name="review" options={{ title: 'Review items' }} />
       </Stack.Protected>
       <Stack.Protected guard={!!session && !welcomed}>
