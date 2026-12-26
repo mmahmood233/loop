@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-25
 **Status:** approved; all four stages built. Every feature is built. Real push delivery, Firebase delivery and the paid OpenAI API still need their accounts; see Known limits in the README.
-**Working name:** Loop (placeholder; check that a name is free before publishing)
+**Name:** Loop
 
 ## 1. What we're building
 
