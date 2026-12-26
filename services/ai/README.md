@@ -24,7 +24,7 @@ Daily quotas are held in memory and reset at UTC midnight. They are safe among c
 
 ## Background worker
 
-With `SUPABASE_SECRET_KEY` set, the service also checks new listings and messages, prepares photos for "Similar items" and writes price tips. Without the key, new listings stay on "Being checked". Run `./get_image_model.sh` once for the photo model.
+With `SUPABASE_SECRET_KEY` set, the service also checks new listings and messages, prepares photos for "Similar items" and photo search, writes price and photo tips, and sends push notifications. Without the key, new listings stay on "Being checked". Set `PUSH_URL` to a local address to see the pushes without sending them. Run `./get_image_model.sh` once for the photo model.
 
 `python -m evals.safety` repeats the scam test on the 200 messages in `evals/messages.json`. It uses your AI provider. The price model, feed and photo model are not needed for it.
 

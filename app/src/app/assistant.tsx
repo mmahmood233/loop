@@ -13,7 +13,7 @@ import { errorText } from '@/lib/format';
 import { GUTTER, RADIUS, useTheme } from '@/lib/theme';
 import type { Filters, Listing } from '@/lib/types';
 
-const IDEAS = ['A black jacket under $40', 'Sneakers for everyday wear', 'A summer dress in good condition'];
+const IDEAS = ['A black jacket under $40', 'A summer dress in good condition', 'What is a used Nike hoodie worth?'];
 type Turn = ChatTurn & { items?: Listing[]; filters?: Filters | null };
 
 export default function Assistant() {
@@ -46,7 +46,7 @@ export default function Assistant() {
         {!turns.length ? (
           <View style={styles.start}>
             <T v="display">What are you looking for?</T>
-            <T tone="muted">Describe it your way. I’ll search what’s for sale right now.</T>
+            <T tone="muted">Describe it your way. I’ll search what’s for sale, or tell you what an item is usually listed for.</T>
             <View style={styles.ideas}>{IDEAS.map((i) => <Chip key={i} title={i} onPress={() => ask(i)} />)}</View>
           </View>
         ) : null}

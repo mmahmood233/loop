@@ -1,7 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
-import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -12,8 +11,9 @@ import { PriceCard } from '@/components/price-card';
 import { Button, Chip, Field, Row, T } from '@/components/ui';
 import { draftListing } from '@/lib/ai';
 import { track } from '@/lib/analytics';
-import { preparePhoto, publishListing } from '@/lib/api';
+import { publishListing } from '@/lib/api';
 import { errorText, label, parseMoney } from '@/lib/format';
+import { pickPhotos } from '@/lib/photos';
 import { useUserId } from '@/lib/session';
 import { GUTTER, RADIUS } from '@/lib/theme';
 import { CATEGORIES, CONDITIONS, type Category, type Condition, type ListingDraft } from '@/lib/types';
@@ -47,21 +47,15 @@ export default function Sell() {
 
   async function addPhotos(camera: boolean) {
     setProblem(null);
-    if (camera && !(await ImagePicker.requestCameraPermissionsAsync()).granted) {
-      return setProblem('Camera access is off. Turn it on in Settings, or choose photos instead.');
-    }
     setBusy('photos');
     try {
-      const picked = camera
-        ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 1 })
-        : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsMultipleSelection: true, selectionLimit: 4 - photos.length, quality: 1 });
-      if (!picked.canceled) {
-        const ready = await Promise.all(picked.assets.map((a) => preparePhoto(a.uri, a.width, a.height)));
+      const ready = await pickPhotos(camera, { limit: 4 - photos.length });
+      if (ready.length) {
         setPhotos((p) => [...p, ...ready].slice(0, 4));
         setErrors((e) => ({ ...e, photos: undefined }));
       }
-    } catch {
-      setProblem('That photo couldn’t be opened. Try another one.');
+    } catch (e) {
+      setProblem(errorText(e));
     }
     setBusy(null);
   }

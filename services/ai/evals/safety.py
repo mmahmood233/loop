@@ -21,7 +21,7 @@ HERE = Path(__file__).parent
 async def main() -> None:
     settings = Settings.from_env()
     provider = CodexProvider(settings.model, 120, 3) if settings.provider == "codex" else OpenAIProvider(settings.openai_api_key or "", settings.model)
-    worker = Worker(settings, provider, None, photo_model=False)
+    worker = Worker(settings, provider, None)
     messages = json.loads((HERE / "messages.json").read_text())["test"]
     rules = [check_text(m["text"]).result for m in messages]
     unsure = [i for i, r in enumerate(rules) if r == "unsure"]

@@ -10,6 +10,9 @@ import { T } from './ui';
 export function alertText({ kind, item_count, listing, search }: Alert): { title: string; body: string } {
   const item = listing ? `${listing.title}, ${money(listing.price_cents)}` : 'This item is no longer available';
   if (kind === 'price_tip') return { title: 'A price tip for you', body: listing ? `${listing.title} hasn’t sold yet` : item };
+  if (kind === 'photo_tip') return { title: 'A photo tip for you', body: listing ? `${listing.title} hasn’t sold yet` : item };
+  if (kind === 'listing_approved') return { title: 'Your item is live', body: listing?.title ?? item };
+  if (kind === 'listing_rejected') return { title: 'Your item wasn’t approved', body: listing?.title ?? item };
   if (kind === 'listing_held') return { title: 'Your item is under review', body: listing?.title ?? item };
   return { title: item_count > 1 ? `${item_count} new matches` : 'New match', body: search ? `${describeSearch(search)}: ${item}` : item };
 }

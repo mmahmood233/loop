@@ -2,7 +2,7 @@ import { File } from 'expo-file-system';
 
 import { UserError } from './format';
 import { supabase } from './supabase';
-import type { Filters, Listing, ListingDraft, PriceEstimate, PriceInput } from './types';
+import type { Category, Filters, Listing, ListingDraft, PriceEstimate, PriceInput } from './types';
 
 const URL_BASE = process.env.EXPO_PUBLIC_AI_URL;
 
@@ -35,6 +35,14 @@ export function draftListing(photos: string[]) {
   const form = new FormData();
   for (const uri of photos) form.append('photos', new File(uri) as unknown as Blob, 'photo.jpg');
   return call<ListingDraft>('/v1/listing-draft', form);
+}
+
+/** Item ids for sale, closest look first. */
+export function photoSearch(uri: string, category: Category | null) {
+  const form = new FormData();
+  form.append('photos', new File(uri) as unknown as Blob, 'photo.jpg');
+  if (category) form.append('category', category);
+  return call<{ ids: string[] }>('/v1/photo-search', form).then((r) => r.ids);
 }
 
 export const estimatePrice = (input: PriceInput) => call<PriceEstimate>('/v1/price-estimate', input);

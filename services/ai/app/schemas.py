@@ -60,9 +60,19 @@ class Filters(StrictModel):
     brand: str | None
 
 
+class PriceQuestion(StrictModel):
+    """What the user wants a price for. The service answers it with its own price model."""
+    title: str
+    category: Category | None
+    brand: str | None
+    size: str | None
+    condition: Condition | None
+
+
 class AssistantResponse(StrictModel):
-    action: Literal["search", "answer"]
+    action: Literal["search", "answer", "price"]
     filters: Filters | None
+    price_question: PriceQuestion | None = None
     message: str | None
     item_ids: list[UUID]
 
@@ -110,6 +120,10 @@ class SafetyVerdict(StrictModel):
 
 class SafetyVerdicts(StrictModel):
     verdicts: list[SafetyVerdict]
+
+
+class PhotoSearchResponse(StrictModel):
+    ids: list[UUID]
 
 
 class FeedResponse(StrictModel):

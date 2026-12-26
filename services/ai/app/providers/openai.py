@@ -10,7 +10,7 @@ from app.errors import ServiceError
 
 
 def strict_schema(schema: dict) -> dict:
-    result = dict(schema)
+    result = {key: value for key, value in schema.items() if key != "default"}  # strict mode has no defaults
     if "$defs" in result:
         result["$defs"] = {key: strict_schema(value) for key, value in result["$defs"].items()}
     if "anyOf" in result:
@@ -29,7 +29,7 @@ def strict_schema(schema: dict) -> dict:
 
 class OpenAIProvider:
     def __init__(self, api_key: str, model: str):
-        self.client, self.model = AsyncOpenAI(api_key=api_key), model
+        self.client, self.model = AsyncOpenAI(api_key=api_key, timeout=60, max_retries=1), model
 
     async def generate(self, prompt: str, schema: dict, images: list[Path]) -> dict:
         content = [{"type": "input_text", "text": prompt}]

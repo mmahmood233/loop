@@ -2,18 +2,21 @@
 
 A mobile marketplace for second-hand clothes and sneakers, with AI that turns a photo into a listing.
 
-**[Watch the demo (81 seconds)](docs/demo/loop-demo.mp4)**: one photo becomes a live listing, a buyer gets an alert and makes an offer, and the seller answers with a suggested reply.
+**[Watch the demo (81 seconds)](docs/demo/loop-demo.mp4)**: one photo becomes a live listing, a buyer gets an alert and makes an offer, and the seller answers with a suggested reply. It was filmed before the welcome screens, photo search and profile pictures were added.
 
-**Status:** all four stages of the [design](docs/superpowers/specs/2026-12-25-resale-marketplace-design.md) are built, apart from the items under [Known limits](#known-limits).
+**Status:** all four stages of the [design](docs/superpowers/specs/2026-12-25-resale-marketplace-design.md) are built. [Known limits](#known-limits) lists what still needs your own accounts or a real phone.
 
 ## What works
-- Accounts, listings with photos, browsing, search, saved items
+- Accounts with profile pictures, listings with photos, browsing, search, saved items
+- Welcome screens that ask for styles, sizes and brands, so the first feed fits the person
+- Search by photo
 - Chat between buyers and sellers, with offers that reserve the item when accepted
-- Reporting, blocking and account deletion
-- AI: photo to listing, shopping assistant, suggested replies
+- Reporting, blocking and account deletion, with a review screen for held and reported items
+- AI: photo to listing, a shopping assistant that also answers price questions, suggested replies
 - Our own models: price range, and a personal "For you" feed that follows what you open and save
 - Similar items, matched by photo and category
-- Automation: alerts for saved searches, safety checks on listings and messages, price tips for items unsold after two weeks
+- Automation: alerts for saved searches, safety checks on listings and messages, price and photo tips for items unsold after two weeks
+- Push notifications, once the app has an Expo project (see [Push notifications](#push-notifications))
 - Usage analytics through Firebase, only if the user agrees
 
 ## How it fits together
@@ -56,7 +59,7 @@ You need Node 22, Docker, the Supabase CLI, Python 3.12 and Xcode or Android Stu
    ./run.sh
    ```
    The second command downloads the 94 MB photo model.
-5. Demo items, from the project folder: `services/ai/.venv/bin/python supabase/seed_demo.py` (add `--reset` to replace them). It also creates two test users, `maya@example.test` and `sam@example.test`; their password is in that file and only works on your own database
+5. Demo items, from the project folder: `services/ai/.venv/bin/python supabase/seed_demo.py` (add `--reset` to replace them). It also creates three test users: `maya@example.test`, `sam@example.test`, and `rae@example.test`, who can review items. Their password is in that file and only works on your own database
 6. App, from `app`: `npm install`, then `npx expo start`
 
 The default addresses work in the iPhone simulator. An Android emulator needs `10.0.2.2` in place of `127.0.0.1`.
@@ -79,6 +82,22 @@ Without Firebase files the app still runs, and prints events to the developer co
 4. Make a development build, because Expo Go can't include Firebase: `npx expo run:ios` or `npx expo run:android`. Xcode may fail if the project's folder path contains spaces.
 
 Collection is off until the user agrees, and can be changed in Profile. Every event is listed in `app/src/lib/analytics.ts`. None contain names, IDs, messages, search text or prices.
+
+## Push notifications
+Alerts always show inside the app. To also send them to phones:
+
+1. Create an Expo project: `npx eas-cli init`, from `app`.
+2. Make sure its ID is in the app config under `extra.eas.projectId`.
+3. For iPhone, you also need a paid Apple developer account. For Android, add your Firebase key to the Expo project.
+4. Make a development build and turn on Notifications in Settings.
+
+A notification about a message says who wrote and about which item, not what they wrote.
+
+## Reviewing items
+Reviewers see "Review items" in Profile, with held and reported items to approve or reject. To make someone a reviewer, run this in the database:
+```sql
+insert into public.moderators select id from auth.users where email = 'their@email';
+```
 
 ## Tests
 ```bash
@@ -121,21 +140,18 @@ Clear cases are decided by rules, and unclear ones by GPT. On 200 test messages:
 | Rules and GPT | 100% (goal: 85%) | 2% (goal: under 5%) |
 | Rules only | 44% | 2% |
 
-GPT also wrote the test messages, so expect lower results on real scams. Suspicious messages get a warning. Listings that look like replicas, copied photos or banned items are held for review. There is no review screen yet: release one with `select approve_listing('<listing id>');` in the database.
+GPT also wrote the test messages, so expect lower results on real scams. Suspicious messages get a warning. Listings that look like replicas, copied photos or banned items are held for review.
 
 ## Known limits
-- Alerts appear inside the app only. Real push notifications need an Apple developer account and a development build.
 - Unclear messages are checked by GPT, so their warning can appear about six seconds after the message.
-- Price tips suggest a new price, but not better photos.
 - The first photo decides which items count as similar. With few items for sale, some matches are loose.
-- Not built from the design: searching by photo, starting the feed from chosen tastes, and price questions in the assistant.
 - Tested in the iPhone simulator with Expo Go, and in a browser as the second user. Not yet tested on Android or a real phone.
 - The browser version is only a development preview. Its tab bar covers part of the page, and confirmation pop-ups don't appear.
-- The Firebase build and the `openai` provider have not been run yet, because both need your own keys.
-- Opening a link while the app is fully closed goes to Home instead of the linked page.
 - On iOS 26.0, labels of tabs you haven't opened yet can look squashed until you tap them.
+- Push notifications were tested up to Expo's service with a local stand-in, and opening one was tested in the simulator. None has been delivered to a real phone.
+- The `openai` provider was tested against a local stand-in that checks the request format. The real, paid API has not been called.
+- Blocking someone can't be undone in the app yet.
 - An unfinished listing keeps its text when the app closes, but not its photos.
-- Not built yet from stage 1 of the design: the welcome and preferences screens, and profile pictures.
 
 ## Credits
 Demo photos: Nauman, F. (2024), [Clothing Dataset for Second-Hand Fashion v3](https://doi.org/10.5281/zenodo.13788681), CC BY 4.0, cropped and placed on a plain background. Demo prices are invented.

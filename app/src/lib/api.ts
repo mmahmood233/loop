@@ -3,9 +3,9 @@ import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
 import { supabase } from './supabase';
-import type { Alert, Category, Condition, Conversation, Filters, Listing, ListingStatus, Message, Offer, PriceTip, SafetyCheck, SavedSearch } from './types';
+import type { Alert, Category, Condition, Conversation, Filters, Listing, ListingStatus, Message, Offer, PhotoTip, PriceTip, Review, SafetyCheck, SavedSearch, Taste } from './types';
 
-const LISTING = 'id,seller_id,title,description,category,brand,size,colour,condition,price_cents,status,is_demo,photos:listing_photos(path,position),seller:profiles!seller_id(id,display_name)';
+const LISTING = 'id,seller_id,title,description,category,brand,size,colour,condition,price_cents,status,is_demo,photos:listing_photos(path,position),seller:profiles!seller_id(id,display_name,avatar_path)';
 export const PAGE = 20;
 
 type Result<T> = { data: T | null; error: { message: string } | null };
@@ -71,9 +71,9 @@ export async function setFavourite(listingId: string, on: boolean) {
 }
 
 /** Shrinks a photo and re-encodes it, which also removes its location data. */
-export async function preparePhoto(uri: string, width: number, height: number) {
+export async function preparePhoto(uri: string, width: number, height: number, longest = 1600) {
   const context = ImageManipulator.manipulate(uri);
-  if (Math.max(width, height) > 1600) context.resize(width >= height ? { width: 1600 } : { height: 1600 });
+  if (Math.max(width, height) > longest) context.resize(width >= height ? { width: longest } : { height: longest });
   const image = await context.renderAsync();
   return (await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.8 })).uri;
 }
@@ -101,6 +101,16 @@ export async function publishListing(userId: string, input: NewListing, photos: 
   }
 }
 
+/** Adds a photo to an item that is already for sale, or swaps its first photo. */
+export async function addPhoto(userId: string, listingId: string, uri: string, replaceFirst: boolean) {
+  const bucket = supabase.storage.from('listing-photos');
+  const path = `${userId}/${listingId}/${randomUUID()}.jpg`;
+  unwrap(await bucket.upload(path, await new File(uri).arrayBuffer(), { contentType: 'image/jpeg' }));
+  const { data: old, error } = await supabase.rpc('add_photo', { p_listing: listingId, p_path: path, p_replace_first: replaceFirst });
+  if (error) { await bucket.remove([path]); throw error; }
+  if (old) await bucket.remove([old as string]);
+}
+
 export async function setListingStatus(id: string, status: ListingStatus) {
   unwrap(await supabase.rpc('set_listing_status', { p_listing: id, p_status: status }));
 }
@@ -111,10 +121,17 @@ export async function deleteListing(listing: Listing) {
 }
 
 export const listingCheck = async (id: string) =>
-  unwrap(await supabase.from('safety_checks').select('result,reasons').eq('listing_id', id).maybeSingle()) as SafetyCheck | null;
+  unwrap(await supabase.from('safety_checks').select('result,reasons,checked_by').eq('listing_id', id).maybeSingle()) as SafetyCheck | null;
 
 export const openTip = async (listingId: string) =>
   unwrap(await supabase.from('price_tips').select('id,suggested_cents,usual_cents').eq('listing_id', listingId).eq('status', 'open').maybeSingle()) as PriceTip | null;
+
+export const openPhotoTip = async (listingId: string) =>
+  unwrap(await supabase.from('photo_tips').select('id,reasons').eq('listing_id', listingId).eq('status', 'open').maybeSingle()) as PhotoTip | null;
+
+export async function dismissPhotoTip(id: string) {
+  unwrap(await supabase.rpc('dismiss_photo_tip', { p_tip: id }));
+}
 
 export async function answerTip(id: string, use: boolean) {
   unwrap(await supabase.rpc('answer_price_tip', { p_tip: id, p_use: use }));
@@ -200,12 +217,64 @@ export async function blockUser(userId: string) {
   if (error && error.code !== '23505') throw error;
 }
 
+export type Profile = { display_name: string; avatar_path: string | null };
 export const getProfile = async (id: string) =>
-  unwrap(await supabase.from('profiles').select('display_name').eq('id', id).single()) as { display_name: string };
+  unwrap(await supabase.from('profiles').select('display_name,avatar_path').eq('id', id).single()) as Profile;
+
+export async function saveName(id: string, name: string) {
+  unwrap(await supabase.from('profiles').update({ display_name: name.trim() }).eq('id', id));
+}
+
+export const avatarUrl = (path: string) => supabase.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+
+/** Sets the profile picture, or removes it when `uri` is null, and deletes the old file. */
+export async function saveAvatar(id: string, uri: string | null, old: string | null) {
+  const bucket = supabase.storage.from('avatars');
+  const path = uri ? `${id}/${randomUUID()}.jpg` : null;
+  if (uri && path) unwrap(await bucket.upload(path, await new File(uri).arrayBuffer(), { contentType: 'image/jpeg' }));
+  const { error } = await supabase.from('profiles').update({ avatar_path: path }).eq('id', id);
+  if (error) { if (path) await bucket.remove([path]); throw error; }
+  if (old) await bucket.remove([old]);
+}
+
+export const getTaste = async (id: string) =>
+  unwrap(await supabase.from('preferences').select('categories,sizes,brands').eq('user_id', id).single()) as Taste;
+
+export async function saveTaste(id: string, taste: Partial<Taste>) {
+  const now = new Date().toISOString();
+  unwrap(await supabase.from('preferences').update({ ...taste, welcomed_at: now, updated_at: now }).eq('user_id', id));
+}
+
+export async function hasBeenWelcomed(id: string) {
+  const row = unwrap(await supabase.from('preferences').select('welcomed_at').eq('user_id', id).maybeSingle()) as { welcomed_at: string | null } | null;
+  return !!row?.welcomed_at;
+}
+
+export const isReviewer = async () => unwrap(await supabase.from('moderators').select('user_id')).length > 0;
+
+export async function reviewQueue(): Promise<Review[]> {
+  const rows = unwrap(await supabase.rpc('review_queue')) as { listing_id: string; held: boolean; reasons: string[]; reports: number }[];
+  if (!rows.length) return [];
+  const found = new Map(listings(unwrap(await supabase.from('listings').select(LISTING).in('id', rows.map((r) => r.listing_id)))).map((l) => [l.id, l]));
+  return rows.flatMap(({ listing_id, ...r }) => { const listing = found.get(listing_id); return listing ? [{ listing, ...r }] : []; });
+}
+
+export async function reviewListing(id: string, approve: boolean) {
+  unwrap(await supabase.rpc('review_listing', { p_listing: id, p_approve: approve }));
+}
+
+export async function registerDevice(token: string) {
+  unwrap(await supabase.rpc('register_device', { p_token: token }));
+}
+export async function removeDevice(token: string) {
+  unwrap(await supabase.rpc('remove_device', { p_token: token }));
+}
 
 export async function deleteAccount(userId: string) {
   const paths = (await myListings(userId)).flatMap((l) => l.photos.map((p) => p.path));
   if (paths.length) unwrap(await supabase.storage.from('listing-photos').remove(paths));
+  const { avatar_path } = await getProfile(userId);
+  if (avatar_path) unwrap(await supabase.storage.from('avatars').remove([avatar_path]));
   unwrap(await supabase.rpc('delete_account'));
   await supabase.auth.signOut({ scope: 'local' });
 }

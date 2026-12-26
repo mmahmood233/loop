@@ -93,6 +93,15 @@ def mix(order: list[int], category: list[str], seller: list[str], newest: list[i
     return out
 
 
+def first_feed(likes: dict, items: list[dict]) -> list[int]:
+    """Order for someone with no history yet, from what they picked on the welcome screens. A simple rule, not the model."""
+    brands, sizes = {brand_key(b) for b in likes["brands"]}, {s.strip().lower() for s in likes["sizes"]}
+    score = [2 * (i["category"] in likes["categories"]) + 1.5 * (brand_key(i["brand"]) in brands if i["brand"] else 0)
+             + ((i["size"] or "").strip().lower() in sizes) for i in items]
+    unseen = [i for i in sorted(range(len(items)), key=lambda i: -score[i]) if not items[i].get("seen")]
+    return mix(unseen, [i["category"] for i in items], [i["seller_id"] for i in items], sorted(unseen)) + [i for i, x in enumerate(items) if x.get("seen")]
+
+
 class FeedModel:
     def __init__(self, tables: Tables, folder: Path = MODEL_DIR):
         import lightgbm

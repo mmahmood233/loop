@@ -24,6 +24,8 @@ class Settings:
     reply_limit: int = 50
     price_limit: int = 300
     feed_limit: int = 500
+    photo_search_limit: int = 100
+    push_url: str = "https://exp.host/--/api/v2/push/send"
     supabase_secret_key: str | None = None  # turns on the background worker
     safety_ai_limit: int = 200
 
@@ -43,6 +45,8 @@ class Settings:
             reply_limit=int(os.getenv("REPLY_DAILY_LIMIT", "50")),
             price_limit=int(os.getenv("PRICE_DAILY_LIMIT", "300")),
             feed_limit=int(os.getenv("FEED_DAILY_LIMIT", "500")),
+            photo_search_limit=int(os.getenv("PHOTO_SEARCH_DAILY_LIMIT", "100")),
+            push_url=os.getenv("PUSH_URL", cls.push_url),
             supabase_secret_key=os.getenv("SUPABASE_SECRET_KEY") or None,
             safety_ai_limit=int(os.getenv("SAFETY_AI_DAILY_LIMIT", "200")),
         )

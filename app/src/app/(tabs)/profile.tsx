@@ -1,14 +1,13 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Avatar } from '@/components/avatar';
 import { ListingGrid } from '@/components/listing-grid';
 import { Button, Chip, Loading, Notice, Row, T } from '@/components/ui';
-import { setConsent, useConsent } from '@/lib/analytics';
-import { clearViews, deleteAccount, favouriteListings, getProfile, myListings } from '@/lib/api';
-import { errorText } from '@/lib/format';
+import { favouriteListings, getProfile, isReviewer, myListings } from '@/lib/api';
 import { useSession, useUserId } from '@/lib/session';
-import { supabase } from '@/lib/supabase';
 import { GUTTER } from '@/lib/theme';
 import { useLoad } from '@/lib/use-load';
 
@@ -16,24 +15,9 @@ export default function Profile() {
   const userId = useUserId();
   const { session } = useSession();
   const [tab, setTab] = useState<'selling' | 'saved'>('selling');
-  const [busy, setBusy] = useState(false);
-  const consent = useConsent();
   const profile = useLoad(() => getProfile(userId), userId);
+  const reviewer = useLoad(() => isReviewer().catch(() => false), userId);
   const list = useLoad(() => (tab === 'selling' ? myListings(userId) : favouriteListings()), `${userId}:${tab}`);
-
-  const forget = () =>
-    Alert.alert('Clear viewed items?', 'Your feed will stop using items you opened. Saved items still count.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Clear', onPress: () => { clearViews().catch((e) => Alert.alert('That didn’t work', errorText(e))); } },
-    ]);
-  const confirmDelete = () =>
-    Alert.alert('Delete your account?', 'Your listings, messages and offers will be permanently deleted.', [
-      { text: 'Keep account', style: 'cancel' },
-      { text: 'Delete account', style: 'destructive', onPress: async () => {
-        setBusy(true);
-        try { await deleteAccount(userId); } catch (e) { Alert.alert('Account not deleted', errorText(e)); setBusy(false); }
-      } },
-    ]);
 
   return (
     <SafeAreaView edges={['top']} style={styles.fill}>
@@ -41,17 +25,18 @@ export default function Profile() {
         listings={list.data ?? []}
         header={
           <View style={styles.header}>
-            <T v="display" numberOfLines={1}>{profile.data?.display_name ?? ' '}</T>
-            <T tone="muted">{session?.user.email}</T>
-            <Row>
-              <Button kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut({ scope: 'local' })} disabled={busy} style={styles.fill} />
-              <Button kind="danger" title="Delete account" onPress={confirmDelete} busy={busy} style={styles.fill} />
+            <Row style={styles.person}>
+              <Avatar name={profile.data?.display_name ?? ' '} path={profile.data?.avatar_path} size={72} />
+              <View style={styles.fill}>
+                <T v="title" numberOfLines={1}>{profile.data?.display_name ?? ' '}</T>
+                <T v="small" tone="muted" numberOfLines={1}>{session?.user.email}</T>
+              </View>
             </Row>
             <Row>
-              <T style={styles.fill}>Share anonymous usage data</T>
-              <Switch accessibilityLabel="Share anonymous usage data" value={consent === 'yes'} onValueChange={(on) => void setConsent(on)} />
+              <Button kind="secondary" title="Edit profile" onPress={() => router.push('/edit-profile')} style={styles.fill} />
+              <Button kind="secondary" title="Settings" onPress={() => router.push('/settings')} style={styles.fill} />
             </Row>
-            <Button kind="secondary" title="Clear viewed items" onPress={forget} disabled={busy} />
+            {reviewer.data ? <Button kind="secondary" title="Review items" onPress={() => router.push('/review')} /> : null}
             <Row style={styles.tabs}>
               <Chip title="Selling" selected={tab === 'selling'} onPress={() => setTab('selling')} />
               <Chip title="Saved" selected={tab === 'saved'} onPress={() => setTab('saved')} />
@@ -64,4 +49,4 @@ export default function Profile() {
   );
 }
 
-const styles = StyleSheet.create({ fill: { flex: 1 }, header: { padding: GUTTER, paddingTop: 8, paddingBottom: 0, gap: 10 }, tabs: { marginTop: 10 } });
+const styles = StyleSheet.create({ fill: { flex: 1 }, header: { padding: GUTTER, paddingTop: 8, paddingBottom: 0, gap: 10 }, person: { gap: 14, marginBottom: 6 }, tabs: { marginTop: 10 } });

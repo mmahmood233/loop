@@ -18,7 +18,7 @@ export type Listing = {
   status: ListingStatus;
   is_demo: boolean;
   photos: { path: string; position: number }[];
-  seller: { id: string; display_name: string } | null;
+  seller: { id: string; display_name: string; avatar_path: string | null } | null;
 };
 
 export type Filters = { query?: string | null; category?: Category | null; max_price_cents?: number | null; size?: string | null; brand?: string | null };
@@ -26,14 +26,17 @@ export type Filters = { query?: string | null; category?: Category | null; max_p
 export type SavedSearch = Filters & { id: string };
 export type Alert = {
   id: string;
-  kind: 'search_match' | 'price_tip' | 'listing_held';
+  kind: 'search_match' | 'price_tip' | 'photo_tip' | 'listing_held' | 'listing_approved' | 'listing_rejected';
   item_count: number;
   read_at: string | null;
   created_at: string;
   listing: Listing | null;
   search: SavedSearch | null;
 };
-export type SafetyCheck = { result: 'allow' | 'warn' | 'hold'; reasons: string[] };
+export type SafetyCheck = { result: 'allow' | 'warn' | 'hold'; reasons: string[]; checked_by: 'rules' | 'ai' | 'person' };
+export type PhotoTip = { id: string; reasons: ('dark' | 'blurry' | 'few_photos')[] };
+export type Taste = { categories: Category[]; sizes: string[]; brands: string[] };
+export type Review = { listing: Listing; held: boolean; reasons: string[]; reports: number };
 export type PriceTip = { id: string; suggested_cents: number; usual_cents: number | null };
 
 export type Conversation = {

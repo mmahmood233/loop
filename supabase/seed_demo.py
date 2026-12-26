@@ -58,11 +58,14 @@ if "--reset" in sys.argv:
         if user["email"].endswith(".demo@example.test"):
             ok(http.delete(f"{API}/auth/v1/admin/users/{user['id']}"))
 
-# Two people to sign in as when showing the app. This password only works on your own computer's database.
+# People to sign in as when showing the app. Rae can review held and reported items. This password only works on your own computer's database.
 people = {u["email"] for u in ok(http.get(f"{API}/auth/v1/admin/users?per_page=200")).json()["users"]}
-for name in ("Maya", "Sam"):
+for name in ("Maya", "Sam", "Rae"):
     if f"{name.lower()}@example.test" not in people:
         ok(http.post(f"{API}/auth/v1/admin/users", json={"email": f"{name.lower()}@example.test", "password": "loop-demo-2026", "email_confirm": True, "user_metadata": {"display_name": name}}))
+for user in ok(http.get(f"{API}/auth/v1/admin/users?per_page=200")).json()["users"]:
+    if user["email"] == "rae@example.test":
+        ok(http.post(f"{API}/rest/v1/moderators", json={"user_id": user["id"]}, headers={"Prefer": "resolution=ignore-duplicates"}))
 
 if ok(http.get(f"{API}/rest/v1/listings?is_demo=eq.true&select=id&limit=1")).json():
     raise SystemExit("Demo items already exist.")

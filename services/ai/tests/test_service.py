@@ -16,7 +16,7 @@ from app.config import Settings
 from app.errors import ServiceError
 from app.images import process_uploads
 from app.limits import DailyLimits
-from app.main import create_app, generate_valid
+from app.main import create_app, generate_valid, provider_schema
 from app.prompts import structured_prompt
 from app.providers.codex import CodexProvider
 from app.providers.openai import strict_schema
@@ -222,3 +222,13 @@ def test_codex_rejects_callers_from_other_machines():
     with TestClient(app, client=("192.168.1.20", 5000)) as client:
         response = client.post("/v1/assistant/next", headers={"Authorization": "Bearer x"}, json={"messages": [{"role": "user", "content": "hi"}]})
     assert response.status_code == 401
+
+
+def test_every_feature_works_with_the_fake_provider():
+    from app.providers.fake import FakeProvider
+    from app.schemas import AssistantResponse, ListingDraft, ReplyResponse
+
+    data = {"messages": [{"role": "user", "content": "a black jacket under $40"}], "items": None}
+    for model in (ListingDraft, AssistantResponse, ReplyResponse):
+        prompt = structured_prompt("task", data if model is AssistantResponse else {"messages": []})
+        model.model_validate(asyncio.run(FakeProvider().generate(prompt, provider_schema(model), [])))

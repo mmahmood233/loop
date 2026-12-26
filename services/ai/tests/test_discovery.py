@@ -4,16 +4,18 @@ import json
 import httpx
 import numpy as np
 import pytest
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from app.config import Settings
+from app.main import answer_price
 from app.pricing import PriceModel
-from app.ranking import FEATURES, FeedModel, describe, features, mix
+from app.ranking import FEATURES, FeedModel, describe, features, first_feed, mix
 from app.safety import check_listing, check_text, suggest_lower_price
-from app.vision import fingerprint
+from app.schemas import PriceQuestion
+from app.vision import fingerprint, photo_problems
 from app.worker import Worker
 
-from .test_service import client_for
+from .test_service import client_for, image_bytes
 
 
 @pytest.fixture(scope="module")
@@ -151,7 +153,7 @@ class Judge:
 def run_worker(db, provider=None):
     async def go():
         async with httpx.AsyncClient(transport=httpx.MockTransport(db)) as client:
-            return await Worker(Settings(supabase_url="http://db.test", supabase_secret_key="k"), provider, None, client, photo_model=False).step()
+            return await Worker(Settings(supabase_url="http://db.test", supabase_secret_key="k"), provider, None, client).step()
     return asyncio.run(go())
 
 
@@ -168,3 +170,86 @@ def test_worker_reports_failures_instead_of_approving():
     db = Database([{"id": 1, "kind": "process_listing", "target": "x"}], [], fail=True)
     assert run_worker(db)
     assert not db.called("finish_listing_check") and "500" in db.called("finish_job")[0]["p_error"]
+
+
+def test_worker_sends_a_push_and_forgets_dead_phones(monkeypatch):
+    sent, removed = [], []
+
+    def push(request):
+        sent.append((request.headers, json.loads(request.content)))
+        return httpx.Response(200, json={"data": [{"status": "ok"}, {"status": "error", "details": {"error": "DeviceNotRegistered"}}]})
+
+    def db(request):
+        name = request.url.path.rsplit("/", 1)[1]
+        if name == "claim_jobs":
+            return httpx.Response(200, json=[{"id": 1, "kind": "push_message", "target": "m"}])
+        if name == "push_details":
+            return httpx.Response(200, json={"title": "Sam", "body": "Sent you a message", "url": "/chat/1", "tokens": ["A", "B"]})
+        if request.method == "DELETE":
+            removed.append(request.url.params["token"])
+        return httpx.Response(204)
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(db))
+    real = httpx.AsyncClient
+    worker = Worker(Settings(supabase_url="http://db.test", supabase_secret_key="secret"), None, None, client)
+    monkeypatch.setattr("app.worker.httpx.AsyncClient", lambda **k: real(transport=httpx.MockTransport(push), **k))
+    asyncio.run(worker.step())
+    headers, notes = sent[0]
+    assert [n["to"] for n in notes] == ["A", "B"] and notes[0]["data"] == {"url": "/chat/1"}
+    assert "secret" not in str(headers) and removed == ["eq.B"]
+
+
+def test_photo_problems():
+    rng = np.random.default_rng(1)
+    sharp = Image.fromarray(rng.integers(0, 255, (400, 400, 3), np.uint8))
+    assert photo_problems(sharp, 2) == []
+    assert photo_problems(sharp, 1) == ["few_photos"]
+    assert photo_problems(sharp.point(lambda v: v * 0.3), 2) == ["dark"]
+    shapes = Image.fromarray((np.indices((400, 400)).sum(0) // 100 % 2 * 200 + 30).astype(np.uint8)).convert("RGB")
+    assert photo_problems(shapes, 2) == [] and photo_problems(shapes.filter(ImageFilter.GaussianBlur(8)), 2) == ["blurry"]
+    assert photo_problems(Image.new("RGB", (400, 400), "white"), 2) == []
+
+
+def test_first_feed_follows_welcome_choices():
+    shop = [item("Coat", "coat", seller="a"), item("Dunk", "sneakers", "Nike", "9", seller="b"), item("Runner", "sneakers", "Asics", "7", seller="c"), item("Dress", "dress", "Zara", "S", seller="d")]
+    likes = {"categories": ["sneakers"], "brands": ["nike"], "sizes": ["9"]}
+    assert first_feed(likes, shop) == [1, 2, 0, 3]
+    assert first_feed(likes, [shop[0], {**shop[1], "seen": True}]) == [0, 1]
+
+
+def test_photo_search_uses_the_callers_token_and_category():
+    asked = []
+
+    def handler(request):
+        if request.url.path.endswith("search_by_photo"):
+            asked.append((request.headers["authorization"], json.loads(request.content)))
+            return httpx.Response(200, json=[{"id": "10000000-0000-0000-0000-000000000001"}])
+        return httpx.Response(200, json={"id": "u1"})
+
+    class Eyes:
+        def embed(self, image):
+            return [0.5, 0.5]
+
+    client, _ = client_for(handler=handler)
+    files, headers = {"photos": ("a.png", image_bytes(), "image/png")}, {"Authorization": "Bearer mine"}
+    assert client.post("/v1/photo-search", headers=headers, files=files).status_code == 503  # no model file
+    client.app.state.photo_model = Eyes()
+    r = client.post("/v1/photo-search", headers=headers, files=files, data={"category": "coat"})
+    assert r.json() == {"ids": ["10000000-0000-0000-0000-000000000001"]}
+    assert asked == [("Bearer mine", {"p_embedding": "[0.5, 0.5]", "p_category": "coat"})]
+    assert client.post("/v1/photo-search", headers=headers, files=files, data={"category": "boat"}).status_code == 422
+    assert client.post("/v1/photo-search", files=files).status_code == 401
+
+
+def test_price_questions_are_answered_by_the_price_model(prices):
+    ask = PriceQuestion(title="Nike hoodie", category="hoodie", brand="Nike", size=None, condition=None)
+    real = prices.estimate("Nike hoodie", "hoodie", "Nike", None, "good")
+    text = answer_price(ask, prices)
+    assert f"${real['middle_cents'] / 100:,.0f}" in text and "assumed good condition" in text
+    assert "all brands" in answer_price(ask.model_copy(update={"brand": "Zzyzx Unknown"}), prices)
+    assert "What kind of item" in answer_price(ask.model_copy(update={"category": None}), prices)
+    assert "enough similar" in answer_price(ask.model_copy(update={"category": "other"}), prices)
+    assert "can’t look up" in answer_price(ask, None)
+    client, _ = client_for()
+    r = client.post("/v1/assistant/next", headers={"Authorization": "Bearer t"}, json={"messages": [{"role": "user", "content": "How much is a nike hoodie worth?"}], "items": None}).json()
+    assert r["action"] == "answer" and "$" in r["message"] and "price_question" not in r

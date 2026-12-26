@@ -1,7 +1,7 @@
 # AI resale marketplace: design
 
 **Date:** 2026-12-25
-**Status:** approved; all four stages built. Not built: welcome screens, profile pictures, search by photo, taste from welcome choices, the assistant's price tool, photo tips and push notifications (alerts are in the app).
+**Status:** approved; all four stages built. Every feature is built. Real push delivery, Firebase delivery and the paid OpenAI API still need their accounts; see Known limits in the README.
 **Working name:** Loop (placeholder; check that a name is free before publishing)
 
 ## 1. What we're building
@@ -99,7 +99,7 @@ The training prices are the prices shown on listings. Checked on 2026-12-25: all
 
 It meets the 15% target on all listings and narrowly misses it on sold items. Ranges are wide: the high end is typically four times the low end. An earlier version was also scored on October (10.7% on sold items); the changes after it were chosen on September data only.
 
-Not built yet: the `price_estimates` table, and the assistant's price tool.
+As built, there is no `price_estimates` table: prices are worked out when asked for.
 
 ### 4.3 Search and recommendations (our own ranking)
 1. **Find candidates:** image and text embeddings stored in pgvector, combined with filters for size, price and category.
@@ -110,7 +110,7 @@ The ranker uses features rather than item IDs, so what it learns from the public
 
 **Baseline to beat:** most popular items in the user's preferred categories.
 
-**Result (stage 3):** NDCG@20 of 0.584 against 0.303 for that baseline and 0.435 for a stronger category and brand rule, on 7,909 shoppers from a later month. As built, only photos have embeddings, and the feed starts newest first instead of from welcome choices.
+**Result (stage 3):** NDCG@20 of 0.584 against 0.303 for that baseline and 0.435 for a stronger category and brand rule, on 7,909 shoppers from a later month. As built, only photos have embeddings. With no history, a simple rule orders the feed by the welcome choices.
 
 ### 4.4 Assistant
 A chat with a small set of tools: search items, get item details, get a price estimate, create a saved search, and draft an offer.

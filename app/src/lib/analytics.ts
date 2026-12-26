@@ -20,6 +20,9 @@ type Events = {
   offer_answered: { accepted: boolean };
   search_saved: { from: 'search' | 'assistant' };
   price_tip_answered: { used: boolean };
+  photo_tip_answered: { used: boolean };
+  photo_search: { item_count: number };
+  welcome_finished: { categories: number; sizes: number; brands: number };
   assistant_answered: { item_count: number };
 };
 

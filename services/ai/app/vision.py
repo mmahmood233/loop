@@ -9,6 +9,7 @@ from PIL import Image, ImageOps
 
 MODEL = Path(__file__).resolve().parent.parent / "models" / "image" / "vision.onnx"
 MODEL_NAME = "marqo-fashionSigLIP-int8"
+DARK, BLURRY = 90, 0.1
 
 
 def open_photo(data: bytes) -> Image.Image:
@@ -19,6 +20,25 @@ def fingerprint(image: Image.Image) -> str:
     """256 bits, one per comparison of neighbouring brightness. Survives resizing and re-saving."""
     small = np.asarray(image.convert("L").resize((17, 16), Image.Resampling.LANCZOS), np.int16)
     return np.packbits(small[:, 1:] > small[:, :-1]).tobytes().hex()
+
+
+def photo_problems(image: Image.Image, count: int) -> list[str]:
+    """What a seller could improve: 'dark' and 'blurry' describe the first photo."""
+    grey = image.convert("L")
+    grey.thumbnail((512, 512), Image.Resampling.LANCZOS)
+    light = np.asarray(grey, np.float32)
+    edges = 4 * light[1:-1, 1:-1] - light[:-2, 1:-1] - light[2:, 1:-1] - light[1:-1, :-2] - light[1:-1, 2:]
+    problems = []
+    # Even a black coat on a plain background has bright parts, so look at the brightest tenth.
+    if np.percentile(light, 90) < DARK:
+        problems.append("dark")
+    # The sharpest edges, compared with the contrast there is. Percentiles, because plain backgrounds have no edges.
+    contrast = np.percentile(light, 95) - np.percentile(light, 5)
+    if contrast > 10 and np.percentile(np.abs(edges), 99) / contrast < BLURRY:
+        problems.append("blurry")
+    if count == 1:
+        problems.append("few_photos")
+    return problems
 
 
 class PhotoModel:

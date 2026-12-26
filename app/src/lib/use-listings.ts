@@ -1,16 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { personalFeed } from './ai';
 import { listingsByIds, PAGE, searchListings } from './api';
 import { errorText } from './format';
 import type { Filters, Listing } from './types';
 
+let version = 0;
+const watchers = new Set<() => void>();
+const watch = (changed: () => void) => { watchers.add(changed); return () => { watchers.delete(changed); }; };
+
+/** Call after changing what the personal feed is based on, so open feeds reload. */
+export function feedChanged() {
+  version++;
+  watchers.forEach((changed) => changed());
+}
+
 /**
  * Paged listings for a set of filters. Results from superseded searches are ignored.
  * With `personal`, items come in the order picked for this person, or newest first when there is nothing to go on yet.
  */
 export function useListings(filters: Filters, personal = false) {
-  const key = JSON.stringify({ filters, personal });
+  const feed = useSyncExternalStore(watch, () => version, () => version);
+  const key = JSON.stringify({ filters, personal: personal && feed + 1 });
   const [state, setState] = useState<{ items: Listing[]; status: 'loading' | 'ready' | 'refreshing' | 'error'; error?: string; personal?: boolean }>({ items: [], status: 'loading' });
   const run = useRef(0);
   const page = useRef({ next: 0, busy: false, done: false, ids: null as string[] | null });

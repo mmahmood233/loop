@@ -42,6 +42,14 @@
           "cameraPermission": "Loop uses the camera to photograph items you sell.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon-monochrome.png",
+          "color": "#2438E0",
+          "defaultChannel": "default"
+        }
       ]
     ],
     "experiments": {

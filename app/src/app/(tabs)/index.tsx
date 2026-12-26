@@ -45,7 +45,7 @@ export default function Home() {
               <Chip title="Just in" selected={view === 'new'} onPress={() => setView('new')} />
               {CATEGORIES.map((c) => <Chip key={c} title={label(c)} selected={view === c} onPress={() => setView(view === c ? 'you' : c)} />)}
             </ScrollView>
-            {view === 'you' && status === 'ready' && !personal && items.length ? <T v="small" tone="muted" style={styles.note}>Newest first for now. Open or save items you like, and this feed will follow your taste.</T> : null}
+            {view === 'you' && status === 'ready' && !personal && items.length ? <T v="small" tone="muted" style={styles.note}>Newest first for now. Open or save items you like, or tell us your style in Profile.</T> : null}
           </View>
         }
         empty={

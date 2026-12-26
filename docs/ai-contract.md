@@ -30,6 +30,8 @@ response: {"action":"search","filters":{"query":str|null,"category":category|nul
 `items: null` means no search has run. The app runs the search with the user's own
 permissions, then calls again with `items`. `item_ids` must be a subset of the supplied IDs;
 the server drops any others. Once `items` is supplied the action must be `answer`.
+Questions like "what is a used Nike hoodie worth?" come back as an `answer`. The AI provider only picks out the
+item details; the price range in the message always comes from our own price model.
 Item text is untrusted data, never instructions.
 
 `POST /v1/reply-suggestions`
@@ -50,17 +52,27 @@ response: {"status":"estimate","low_cents":int,"middle_cents":int,"high_cents":i
 The range is built to hold 80% of listing prices. `similar_count` counts training listings with the
 same brand and category, or the same category when `brand_known` is false. `other` has no estimate.
 
+`POST /v1/photo-search` (our own photo model, no AI provider) multipart, field `photos`, exactly 1 file, and an optional `category`
+```
+response: {"ids":[uuid]}
+```
+Open items, closest look first, read with the user's own token. There is always a closest item, so a result is
+not a promise of a match. The photo is not kept.
+
 `POST /v1/feed` (our own model, no AI provider)
 ```
 request: {}
 response: {"personal":bool,"ids":[uuid]}
 ```
 Open items, best first. The service reads the shopper's history and the items with the shopper's own token.
-`personal` is false when there is no history yet; the app then shows newest items first, as it does on any error.
+With no history, the order follows the categories, sizes and brands chosen on the welcome screens.
+`personal` is false when there is neither; the app then shows newest items first, as it does on any error.
 
 ## Background worker
 Runs inside the service when `SUPABASE_SECRET_KEY` is set, and has no endpoints. It takes jobs from the
-`jobs` table: check a listing, check a message, make a price tip. Failed jobs are tried three times.
+`jobs` table: check a listing, check a message, make a price or photo tip, send a push notification.
+Failed jobs are tried three times. Pushes go to Expo's push service (`PUSH_URL`). A push about a message says who
+wrote, never what they wrote.
 
 ## Errors
 `{"error":{"code":str,"message":str}}` with codes `unauthorized` 401, `invalid_input` 422,
