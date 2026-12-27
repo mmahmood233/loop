@@ -21,14 +21,14 @@ I built it as a portfolio project: the iPhone and Android app, the database, the
 
 <table>
 <tr>
-<td align="center"><img src="docs/images/listing.png" alt="Listing form filled in from a photo of a hoodie" width="230"><br><b>Photo to listing</b><br>Title, category, brand, condition and description</td>
-<td align="center"><img src="docs/images/price.png" alt="Suggested price of $13 with reasons" width="230"><br><b>A price with reasons</b><br>It also says when it is unsure</td>
-<td align="center"><img src="docs/images/assistant.png" alt="Assistant finding a black blazer and answering a price question" width="230"><br><b>Shopping assistant</b><br>Finds real items and answers price questions</td>
+<td align="center" width="33%"><img src="docs/images/listing.png" alt="Listing form filled in from a photo of a hoodie" width="230"><br><b>Photo to listing</b><br>Title, category, brand, condition and description</td>
+<td align="center" width="33%"><img src="docs/images/price.png" alt="Suggested price of $13 with reasons" width="230"><br><b>A price with reasons</b><br>It also says when it is unsure</td>
+<td align="center" width="33%"><img src="docs/images/assistant.png" alt="Assistant finding a black blazer and answering a price question" width="230"><br><b>Shopping assistant</b><br>Finds real items and answers price questions</td>
 </tr>
 <tr>
-<td align="center"><img src="docs/images/feed.png" alt="Personal feed showing red tops" width="230"><br><b>A feed that learns</b><br>Follows what you open and save</td>
-<td align="center"><img src="docs/images/photo-search.png" alt="Search results for a photo of a red sweater" width="230"><br><b>Search by photo</b><br>Finds the items that look closest</td>
-<td align="center"><img src="docs/images/scam-warning.png" alt="Chat with a warning under a message asking to pay outside the app" width="230"><br><b>Scam warnings</b><br>Flags requests to pay outside the app</td>
+<td align="center" width="33%"><img src="docs/images/feed.png" alt="Personal feed showing red tops" width="230"><br><b>A feed that learns</b><br>Follows what you open and save</td>
+<td align="center" width="33%"><img src="docs/images/photo-search.png" alt="Search results for a photo of a red sweater" width="230"><br><b>Search by photo</b><br>Finds the items that look closest</td>
+<td align="center" width="33%"><img src="docs/images/scam-warning.png" alt="Chat with a warning under a message asking to pay outside the app" width="230"><br><b>Scam warnings</b><br>Flags requests to pay outside the app</td>
 </tr>
 </table>
 
