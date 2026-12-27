@@ -8,7 +8,7 @@ I built it as a portfolio project: the iPhone and Android app, the database, the
 
 ![From one photo to a listing with a price](docs/images/demo.gif)
 
-**[Watch the full demo (98 seconds)](docs/demo/loop-demo.mp4)**
+**[Download the full demo video](https://github.com/mmahmood233/loop/raw/master/docs/demo/loop-demo.mp4)** (98 seconds, 2 MB)
 
 ## Highlights
 
